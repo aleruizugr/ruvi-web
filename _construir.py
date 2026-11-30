@@ -3,7 +3,7 @@
 import pathlib, html, hashlib
 from urllib.parse import quote
 R = pathlib.Path(__file__).parent
-APP = "https://plantilla-repaso.netlify.app"   # botón «Entrar»: cambiar aquí si la app cambia de dirección
+APP = "https://dosdecimas.ruvilab.es"   # botón «Entrar»: cambiar aquí si la app cambia de dirección
 CORREO = "hola@ruvilab.es"
 DD_CORREO = "dosdecimas@ruvilab.es"
 DD_APP = "https://dosdecimas.ruvilab.es"
