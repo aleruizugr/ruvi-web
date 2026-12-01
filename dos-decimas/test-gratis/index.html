@@ -507,6 +507,7 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
       b.disabled=true;b.textContent="Enviando…";
       fetch(URL,{method:"POST",headers:{"apikey":CLAVE,"Authorization":"Bearer "+CLAVE,"Content-Type":"application/json"},
         body:JSON.stringify({correo:correo,origen:f.dataset.origen,nombre:nombre||null,como:f.como&&f.como.value||null,   // como: «¿Dónde nos viste?» (migración 020)
+          procedencia:window.ddProcedencia||null,   // 060 (1-12): de dónde viene, sin preguntar (procedencia.js)
           // 27-11: como en la portada, si viene de un anuncio (?a=letra o utm_*) el alta lleva la procedencia para medirla
           utm_source:Q.get("utm_source")||(LETRA?"meta":null),utm_campaign:Q.get("utm_campaign")||null,utm_content:Q.get("utm_content")||LETRA})
       }).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(d){
@@ -538,4 +539,5 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".v-menu-panel a");if(a){var d=a.closest("details");if(d)d.removeAttribute("open")}});</script>
 <script src="/dos-decimas/medicion.js?v=20261126b" defer></script>
+<script src="/dos-decimas/procedencia.js"></script>
 </body></html>
