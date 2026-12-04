@@ -10,7 +10,7 @@
   var h=location.hostname,local=/^(localhost|127\.0\.0\.1|192\.168\.)/.test(h);
   if(local){var pp=/[?&]pixelprueba=(\d{6,20})/.exec(location.search);if(pp)PIXEL=pp[1]}
   if(!PIXEL)return;
-  if(!local&&h!=="ruvilab.es"&&h!=="www.ruvilab.es")return;
+  if(!local&&!/^(www\.)?(ruvilab|dosdecimas)\.es$/.test(h))return;
 
   var cola=[],activo=false;
   var MAPA={quiz_terminado:["c","TestTerminado"],test_terminado:["c","TestTerminado"],form_empezado:["c","FormularioEmpezado"],clic_tarifa:["s","InitiateCheckout"],form_enviado:["s","Lead","CompleteRegistration"]};

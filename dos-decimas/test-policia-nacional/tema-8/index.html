@@ -455,7 +455,7 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
   // Anuncios: el enlace de cada anuncio lleva ?a= y una letra (a…h) y se cuenta como «anuncio-a»… (una letra, nada de la persona)
   var an=/[?&]a=([a-z])(?:&|$)/.exec(location.search);if(an)o="anuncio-"+an[1];
   window.ddCuenta=function(ev){
-    if(h!=="ruvilab.es"&&h!=="www.ruvilab.es")return;
+    if(!/^(www\.)?(ruvilab|dosdecimas)\.es$/.test(h))return;
     try{fetch(U,{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({pagina:pag,evento:ev,origen:o}),keepalive:true}).catch(function(){})}catch(e){}
   };
   ddCuenta("visita");

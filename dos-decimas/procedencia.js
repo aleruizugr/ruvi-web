@@ -11,13 +11,13 @@
   var ad=(Q.get("a")||Q.get("utm_content")||"").toLowerCase();ad=/^[a-z0-9]{1,6}$/.test(ad)?ad:null;
   var red=/Instagram/i.test(ua)||/instagram\./.test(r)?"instagram":/musical_ly|TikTok|Bytedance/i.test(ua)||/tiktok\./.test(r)?"tiktok":
     /FBAN|FBAV/.test(ua)||/facebook\.|(^|\.)fb\./.test(r)?"facebook":/google\./.test(r)?"google":
-    /(^|\.)ruvilab\.es$/.test(r)?"ruvilab":r?"otra-web":"directo";
+    /(^|\.)(ruvilab|dosdecimas)\.es$/.test(r)?"ruvilab":r?"otra-web":"directo";
   var p=bien(Q.get("o"))||(ad?"anuncio-"+ad:null)||red;
   window.ddProcedencia=p;
   // Al pulsar un enlace a otra página de Dos Décimas o a la app, el dato va en el enlace (?o=…)
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
     try{var u=new URL(a.getAttribute("href"),location.href);
-      var app=u.hostname==="dosdecimas.ruvilab.es",web=/(^|\.)ruvilab\.es$/.test(u.hostname)&&/^\/dos-decimas(\/|$)/.test(u.pathname);
+      var app=u.hostname==="dosdecimas.ruvilab.es",web=(/(^|\.)ruvilab\.es$/.test(u.hostname)&&/^\/dos-decimas(\/|$)/.test(u.pathname))||/^(www\.)?dosdecimas\.es$/.test(u.hostname);
       if(!app&&!web)return;
       if(u.origin===location.origin&&u.pathname===location.pathname)return;   // anclas de esta misma página
       if(/\.(html|pdf)$/.test(u.pathname)&&app)return;                       // privacidad y documentos de la app
