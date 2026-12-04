@@ -529,13 +529,12 @@ escribir("/aviso-legal/", cabeza_ruvi("Aviso legal · Ruvï", "Titular, contacto
 + f'''
 <main><section class="texto-pag legal"><div class="in"><div>
 <h1>Aviso legal</h1>
-<p class="suave">Última actualización: 31 de octubre de 2026</p>
+<p class="suave">Última actualización: 4 de diciembre de 2026</p>
 <h2>Titular</h2>
 <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico, se informa de que esta web y la marca Ruvï, con sus productos Plantilla de Repaso y Dos Décimas, son de:</p>
 <ul>
+<li><b>Nombre comercial:</b> Dos Décimas</li>
 <li><b>Titular:</b> Alejandro Ruiz Barreda</li>
-<li><b>NIF:</b> 49236511C</li>
-<li><b>Domicilio:</b> C/ Gustavo Adolfo Bécquer, 25, 21122 Huelva</li>
 <li><b>Email de contacto:</b> <a href="mailto:{CORREO}">{CORREO}</a></li>
 </ul>
 <h2>Uso de la web</h2>
