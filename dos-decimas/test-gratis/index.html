@@ -429,6 +429,8 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
   var o=/Instagram/i.test(ua)||/instagram\./.test(r)?"instagram":/musical_ly|TikTok|Bytedance/i.test(ua)||/tiktok\./.test(r)?"tiktok":/FBAN|FBAV/.test(ua)||/facebook\.|(^|\.)fb\./.test(r)?"facebook":/google\./.test(r)?"google":/(^|\.)ruvilab\.es$/.test(r)?"interno":r?"otro":"directo";
   // Anuncios: el enlace de cada anuncio lleva ?a= y una letra (a…h) y se cuenta como «anuncio-a»… (una letra, nada de la persona)
   var an=/[?&]a=([a-z])(?:&|$)/.exec(location.search);if(an)o="anuncio-"+an[1];
+  // Enlaces cortos de redes (dosdecimas.es/test?o=nota, ?o=yt): palabra clave NOTA y YouTube (7-12-2026, migración 073)
+  var oq=/[?&]o=(nota|yt)(?:&|$)/.exec(location.search);if(oq)o=oq[1];
   window.ddCuenta=function(ev){
     if(!/^(www\.)?(ruvilab|dosdecimas)\.es$/.test(h))return;
     try{fetch(U,{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({pagina:pag,evento:ev,origen:o}),keepalive:true}).catch(function(){})}catch(e){}
