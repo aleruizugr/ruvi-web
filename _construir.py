@@ -475,7 +475,7 @@ escribir("/opositores/", '''<!doctype html>
 # Inicio, Plantilla de Repaso, legales y 404 usan ruvi.css (mismo sistema que la portada de Dos Décimas, DESIGN.md v2).
 # Las páginas de Dos Décimas que siguen con panel.css (test gratis, gracias) no cambian.
 def cabeza_ruvi(titulo, desc, ruta, og="ruvi-og.jpg", noindex=False, actual=""):
-    enlaces = [("/dos-decimas/", "Dos Décimas", ""), ("/#contacto", "Contacto", "opc")]
+    enlaces = [("/dos-decimas/", "Dos Décimas", ""), ("/academias/", "Academias", "opc"), ("/#contacto", "Contacto", "opc")]   # Academias: el panel para academias (12-12-2026); en el móvil se oculta como Contacto, porque no cabe (está en la portada y el pie)
     links = "".join(f'<a{f" class={chr(34)}{c}{chr(34)}" if c else ""} href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == actual else ""}>{t}</a>' for h, t, c in enlaces)
     return f'''<!doctype html>
 <html lang="es"><head>
@@ -509,12 +509,12 @@ def pie_ruvi(*scripts):
     return f'''<footer class="pie"><div class="in">
 <p class="grande" translate="no" aria-hidden="true">Ruvï</p>
 <div class="fila-pie"><span>Herramientas para preparar oposiciones. <a href="mailto:{CORREO}">{CORREO}</a></span>
-<nav aria-label="Legal"><a href="/dos-decimas/">Dos Décimas</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav></div>
+<nav aria-label="Legal"><a href="/dos-decimas/">Dos Décimas</a><a href="/academias/">Academias</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav></div>
 </div></footer>
 ''' + "".join(scripts) + ENTRADAS_JS + "\n</body></html>"
 
-def contacto_ruvi(titulo, texto):
-    mailto = f"mailto:{CORREO}?subject={quote(ASUNTO)}&body={quote(CUERPO)}"
+def contacto_ruvi(titulo, texto, cuerpo=None):
+    mailto = f"mailto:{CORREO}?subject={quote(ASUNTO)}&body={quote(cuerpo or CUERPO)}"
     wa = f"https://wa.me/{WHATSAPP}?text={quote(WA_TEXTO)}"
     return f'''<section class="sec noche contacto" id="contacto"><div class="in">
   <div class="ent"><h2 class="tit">{titulo}</h2><p class="sub">{texto}</p></div>
@@ -869,6 +869,8 @@ escribir("/", cabeza_ruvi("Ruvï · Herramientas para preparar oposiciones",
   <ol class="filas">
     <li class="fila ent"><span class="n">01</span><div><span class="para">Para opositores</span><h3>Dos Décimas</h3><p>Para quien prepara Policía Nacional por su cuenta. Las preguntas siguen los 45 temas del temario oficial, con exámenes oficiales y un simulacro cada fin de semana. Pruébala 7 días gratis.</p></div>
       <div class="btns"><a class="btn btn-p" href="/dos-decimas/">Ver Dos Décimas</a></div></li>
+    <li class="fila ent"><span class="n">02</span><div><span class="para">Para academias</span><h3>Panel para academias</h3><p>Para la dirección y los profesores de una academia de oposiciones. Avisa de qué alumnos están dejando de venir y por qué, reúne la historia de cada uno y nada sale hacia un alumno sin el visto bueno de la dirección.</p></div>
+      <div class="btns"><a class="btn btn-p" href="/academias/">Ver el panel</a></div></li>
   </ol>
 </div></section>
 
@@ -880,6 +882,88 @@ escribir("/", cabeza_ruvi("Ruvï · Herramientas para preparar oposiciones",
 {contacto_ruvi("Contacto", "¿Tienes una academia o quieres hablar con nosotros? Escríbenos.")}
 </main>
 ''' + pie_ruvi())
+
+# ---------------------------------------------------------------- Panel para academias (/academias/), 12-12-2026 (Manu)
+# La página de producto del panel, con el mismo esquema que tenía Plantilla de Repaso (portada, pantallas con pestañas,
+# cómo funciona, preguntas y contacto). Capturas de la maqueta con datos de ejemplo inventados (img/panel-*.jpg).
+# Sin precios. Reglas del producto: el director aprueba todo mensaje, avisos por reglas a la vista y sin datos de salud.
+VIAS_AC = [
+  ("hoy", "Hoy", "panel-hoy.jpg", "Al entrar ves quién necesita atención, cuántos alumnos están activos esta semana y lo que espera tu decisión.",
+   "Pantalla Hoy del panel con datos de ejemplo: 71 % de alumnos activos esta semana, el estado de la academia (4 en atención urgente, 3 en seguimiento, 5 al día) y la motivación media"),
+  ("alerta", "Avisos", "panel-alerta.jpg", "Cada aviso dice por qué salta: días sin entrar, faltas seguidas, el plan sin cumplir. Y propone qué hacer. Sugiere, no decide.",
+   "Aviso de un alumno de ejemplo: 9 días sin actividad, 3 faltas seguidas, el cumplimiento del plan del 80 % al 20 % y la recomendación de una llamada breve del tutor"),
+  ("ficha", "Ficha del alumno", "panel-ficha.jpg", "Toda la historia de cada alumno en una página: su objetivo, sus simulacros, cada contacto y en qué punto está su aviso.",
+   "Ficha de un alumno de ejemplo con su grupo, su tutor, el aviso de atención urgente y los botones para registrar un contacto, proponer un mensaje o crear una tarea"),
+  ("com", "Comunicación", "panel-com.jpg", "Los profesores proponen mensajes y la dirección los aprueba. Nada le llega a un alumno sin ese visto bueno, y queda apuntado quién lo dio.",
+   "Pantalla Comunicación con dos mensajes de ejemplo pendientes de aprobar, cada uno con los botones Aprobar y enviar, Editar y Rechazar"),
+  ("dinero", "Dinero", "panel-dinero.jpg", "Solo para la dirección: lo cobrado, quién va con retraso y cómo cierra el mes. Los profesores no ven cuotas ni deudas.",
+   "Pantalla Dinero con datos de ejemplo: lo cobrado y lo pendiente del mes, los gastos y el margen si se cobra todo"),
+]
+_AC_BOTONES, _AC_IMGS = _vias(VIAS_AC)
+FAQ_AC = [
+  ("¿Para qué academias sirve?", "Para academias de oposiciones, de cualquier cuerpo. En la demo verás grupos de Policía Nacional y Guardia Civil, y lo adaptamos a vuestros grupos y profesores."),
+  ("¿Quién decide cuándo salta un aviso?", "Vosotros. Los avisos salen de reglas a la vista, como cuántos días sin entrar o cuántas faltas seguidas, y las podéis cambiar. No ponen etiquetas a nadie: señalan lo que se ve y una persona decide qué hacer."),
+  ("¿Puede salir un mensaje sin que lo vea la dirección?", "No. Los profesores los proponen y la dirección los aprueba, los edita o los rechaza. Queda apuntado quién aprobó cada uno."),
+  ("¿Quién ve qué?", "La dirección lo ve todo. Los profesores ven su trabajo con los alumnos, pero no las cuotas ni las deudas."),
+  ("¿Qué datos se guardan de los alumnos?", "Los del seguimiento de la academia: asistencia, actividad, simulacros, contactos y cuotas. Ningún dato de salud."),
+]
+CUERPO_AC = ("Hola:\n\nOs escribo desde ruvilab.es: me interesa el panel para academias.\n\n"
+             "Academia: \nCiudad: \nNúmero de alumnos: \nTeléfono de contacto: \nMejor día y hora para la videollamada: \n\nGracias.")
+_FAQ_AC = "".join(f'<details><summary>{q}{_MAS}</summary><p>{r}</p></details>' for q, r in FAQ_AC)
+
+escribir("/academias/", cabeza_ruvi("Panel para academias · Ruvï",
+  "Un panel para academias de oposiciones: avisa de qué alumnos están dejando de venir y por qué, reúne la historia de cada uno y nada sale hacia un alumno sin el visto bueno de la dirección.", "/academias/", actual="/academias/")
++ f'''
+<style>.ordenador{{margin:clamp(32px,4vw,56px) 0 0}}.ordenador img{{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--raya-noche);box-shadow:0 40px 90px rgba(0,0,0,.55)}}.ordenador figcaption{{margin-top:14px;font-size:.95rem;color:var(--crema-2)}}</style>
+<main>
+<section class="portada"><div class="in">
+  <div>
+    <h1 class="gancho">Que ningún alumno se vaya <em>sin avisar</em>.</h1>
+    <p class="sub">Un panel para la dirección y los profesores de tu academia de oposiciones. Ves <b>quién está dejando de venir y por qué</b>, qué hacer con cada uno y nada sale hacia un alumno sin tu visto bueno.</p>
+    <div class="btns"><a class="btn btn-p" href="#contacto">Pide una demo</a><a class="btn btn-s" href="#panel">Ver el panel</a></div>
+    <p class="nota">Todas las capturas llevan datos de ejemplo.</p>
+  </div>
+  <div class="moviles">{_PANT("panel-hoy.jpg", "Pantalla Hoy del panel con datos de ejemplo: alumnos activos, estado de la academia y motivación media")}{_PANT("panel-alerta.jpg", "Aviso de un alumno de ejemplo con los motivos y la acción recomendada")}</div>
+</div></section>
+
+<section class="sec claro" id="panel"><div class="in">
+  <div class="cabeza ent"><h2 class="tit">Lo que ves cada día</h2><p class="sub">En el móvil o el ordenador, sin instalar nada.</p></div>
+  <div class="vias-cuerpo">
+    <div>
+      <ul class="lista-vias">{_AC_BOTONES}</ul>
+      <p class="ademas">Y además: <b>pasar lista</b> en un toque, <b>tareas</b> para cada profesor, el <b>calendario</b> de simulacros, los <b>resultados de cada convocatoria</b> y <b>noticias de fuentes oficiales</b> para compartir con un grupo. Y si vas con prisa, <b>dictas un audio</b> y el panel lo convierte en tareas y mensajes que tú revisas.</p>
+    </div>
+    <div class="pantalla" aria-live="polite"><div class="vidrio">{_AC_IMGS}</div></div>
+  </div>
+</div></section>
+
+<section class="sec noche"><div class="in">
+  <div class="cabeza ent"><h2 class="tit">También en el ordenador</h2><p class="sub">El mapa de la academia de un vistazo: cada alumno con su color, grupo por grupo.</p></div>
+  <figure class="ordenador ent"><img src="/img/panel-ordenador.jpg" alt="El panel en el ordenador con datos de ejemplo: la pantalla Hoy con los alumnos activos, el estado de la academia, los avisos del día y el mapa de alumnos por grupo" width="1600" height="1000" loading="lazy"><figcaption>Datos de ejemplo: los nombres y las cifras son inventados.</figcaption></figure>
+</div></section>
+
+<section class="sec claro" id="como"><div class="in">
+  <div class="cabeza ent"><h2 class="tit">Cómo empezamos</h2></div>
+  <ol class="filas sin-btn">
+    <li class="fila ent"><span class="n">01</span><div><h3>Nos contáis cómo trabajáis</h3><p>Vuestros grupos, vuestros profesores y las oposiciones que preparáis.</p></div></li>
+    <li class="fila ent"><span class="n">02</span><div><h3>Cargamos vuestros alumnos</h3><p>Desde la hoja de cálculo que ya tenéis, sin teclearlos uno a uno.</p></div></li>
+    <li class="fila ent"><span class="n">03</span><div><h3>Ajustáis los avisos</h3><p>Decidís cuándo salta cada aviso y quién se encarga de cada alumno.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec banda"><div class="in partida ent">
+  <h2 class="tit">Lo que no hace</h2>
+  <p>No pone etiquetas a los alumnos: señala lo que se ve, como las faltas o los días sin entrar, y una persona decide. No envía nada por su cuenta. Y no guarda datos de salud.</p>
+</div></section>
+
+<section class="sec claro"><div class="in preguntas">
+  <h2 class="tit ent">Preguntas</h2>
+  <div>{_FAQ_AC}</div>
+</div></section>
+
+{contacto_ruvi("Te lo enseñamos", "En una videollamada de 15 minutos, con datos de ejemplo. Cuéntanos cuántos alumnos y grupos tenéis.", CUERPO_AC)}
+</main>
+''' + pie_ruvi(VIAS_JS))
 
 VIAS_PR = [
   ("inicio", "Inicio", "app-inicio.png", "El alumno ve sus fallos por repasar, su última nota y elige tema, número de preguntas y corrección.",
@@ -1486,7 +1570,7 @@ escribir("/dos-decimas/", f'''<!doctype html>
 _FUERA = '<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ruvï</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://ruvilab.es/"></head><body><p><a href="/">Ir a ruvilab.es</a></p></body></html>\n'
 escribir("/plantilla-repaso/", _FUERA)
 escribir("/tarifas/", _FUERA)
-_MAPA = ["/", "/dos-decimas/", "/dos-decimas/test-gratis/", "/aviso-legal/", "/privacidad/"]
+_MAPA = ["/", "/dos-decimas/", "/academias/", "/dos-decimas/test-gratis/", "/aviso-legal/", "/privacidad/"]
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + "".join(f"  <url><loc>https://ruvilab.es{u}</loc></url>\n" for u in _MAPA) + "</urlset>\n", encoding="utf-8")
 (R / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /tarifas/\nDisallow: /dos-decimas/gracias/\n\nSitemap: https://ruvilab.es/sitemap.xml\n", encoding="utf-8")
