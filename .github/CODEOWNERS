@@ -1,0 +1,28 @@
+# Quién tiene que aprobar los cambios de cada parte de la web (12-12-2026).
+# La web ruvilab.es es de Alejandro y Manu. Las páginas de Dos Décimas son solo de Alejandro:
+# ningún cambio en ellas se junta a main sin su aprobación (activar en GitHub:
+# Settings → Branches → regla de main → «Require review from Code Owners»).
+
+# Páginas de Dos Décimas
+/dos-decimas/        @aleruizugr
+/tarifas/            @aleruizugr
+/simulacro/          @aleruizugr
+/opositores/         @aleruizugr
+/video/              @aleruizugr
+/plantilla-repaso/   @aleruizugr
+/dd-movil.js         @aleruizugr
+/panel.css           @aleruizugr
+/_sql/               @aleruizugr
+/img/dosdecimas*     @aleruizugr
+
+# Piezas comunes que también generan o visten las páginas de Dos Décimas:
+# se pueden cambiar, pero con el visto bueno de Alejandro para no romperlas.
+/_construir.py       @aleruizugr
+/ruvi.css            @aleruizugr
+/fuentes/            @aleruizugr
+/CNAME               @aleruizugr
+/sitemap.xml         @aleruizugr
+/robots.txt          @aleruizugr
+
+# Este archivo
+/.github/            @aleruizugr
