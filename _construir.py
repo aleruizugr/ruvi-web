@@ -347,7 +347,7 @@ def _huella(ruta):
 
 def cabeza_panel(titulo, desc, ruta, marca="dd", og=None, noindex=False, actual=""):
     dd = marca == "dd"
-    og = og or ("dosdecimas-og.jpg" if dd else "ruvi-og.jpg")
+    og = og or ("dosdecimas-og-2026-12.jpg" if dd else "ruvi-og.jpg")
     icono = "dosdecimas-" if dd else ""
     if dd:
         cab = f'''<a class="marca" href="/dos-decimas/" aria-label="Dos Décimas, inicio"><img src="/img/dosdecimas-logo.png" alt="" width="34" height="34"><span class="nombre">Dos Décimas</span></a>
@@ -1346,7 +1346,7 @@ escribir("/dos-decimas/", f'''<!doctype html>
 <meta property="og:description" content="{html.escape(_DD_DESC)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ruvilab.es/dos-decimas/">
-<meta property="og:image" content="https://ruvilab.es/img/dosdecimas-og.jpg">
+<meta property="og:image" content="https://ruvilab.es/img/dosdecimas-og-2026-12.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
