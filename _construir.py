@@ -51,7 +51,7 @@ def pie(marca="ruvi", *scripts):
         extra = f'<a href="{DD_APP}">Entrar en la app</a>'
     else:
         nombre, linea = "Ruvï", f'Herramientas para preparar oposiciones · <a href="mailto:{CORREO}">{CORREO}</a>'
-        extra = '<a href="/plantilla-repaso/">Plantilla de Repaso</a><a href="/dos-decimas/">Dos Décimas</a>'
+        extra = '<a href="/dos-decimas/">Dos Décimas</a>'
     return f'''<footer class="pie"><div class="in">
 <p class="grande" translate="no">{nombre}</p>
 <div class="fila"><span>{linea}</span>
@@ -61,11 +61,10 @@ def pie(marca="ruvi", *scripts):
 
 TELEFONO = "669 767 570"
 WHATSAPP = "34669767570"
-ASUNTO = "Plantilla de Repaso para nuestra academia"
-CUERPO = ("Hola:\n\nNos interesa Plantilla de Repaso y nos gustaría verla con los temas de nuestra academia.\n\n"
-          "Academia: \nCiudad: \nNúmero de alumnos: \nTeléfono de contacto: \n"
-          "Mejor día y hora para la videollamada: \n\nGracias.")
-WA_TEXTO = "Hola, os escribo desde ruvilab.es. Me interesa Plantilla de Repaso y me gustaría verla con los temas de mi academia."
+ASUNTO = "Contacto desde ruvilab.es"
+CUERPO = ("Hola:\n\nOs escribo desde ruvilab.es.\n\n"
+          "Nombre: \nAcademia (si tienes): \nTeléfono de contacto: \n\nGracias.")
+WA_TEXTO = "Hola, os escribo desde ruvilab.es."
 
 def contacto(titulo, texto):
     mailto = f"mailto:{CORREO}?subject={quote(ASUNTO)}&body={quote(CUERPO)}"
@@ -353,7 +352,7 @@ def cabeza_panel(titulo, desc, ruta, marca="dd", og=None, noindex=False, actual=
 <nav aria-label="Menú"><a class="opc" href="/dos-decimas/#como">Cómo funciona</a><a href="/dos-decimas/#planes">Tarifas</a><a class="opc" href="/dos-decimas/test-gratis/">Test gratis</a><a class="btn-ruvi" href="/" title="Ir a la web de Ruvï"><img src="/img/ruvi-monograma.png" alt="" width="22" height="22">Ruvï</a><a class="btn btn-s" href="{DD_APP}">Entrar</a></nav>'''
     else:
         # en el móvil «Plantilla de Repaso» se acorta a «Plantilla» para que quepa con el logo
-        enlaces = [("/plantilla-repaso/", 'Plantilla<span class="larga"> de Repaso</span>', ""), ("/dos-decimas/", "Dos Décimas", ""), ("/#contacto", "Contacto", "opc")]
+        enlaces = [("/dos-decimas/", "Dos Décimas", ""), ("/#contacto", "Contacto", "opc")]
         marcado = ' aria-current="page"'
         clase = lambda c: f' class="{c}"' if c else ""
         links = "".join(f'<a{clase(c)} href="{h}"{marcado if h == actual else ""}>{t}</a>' for h, t, c in enlaces)
@@ -476,7 +475,7 @@ escribir("/opositores/", '''<!doctype html>
 # Inicio, Plantilla de Repaso, legales y 404 usan ruvi.css (mismo sistema que la portada de Dos Décimas, DESIGN.md v2).
 # Las páginas de Dos Décimas que siguen con panel.css (test gratis, gracias) no cambian.
 def cabeza_ruvi(titulo, desc, ruta, og="ruvi-og.jpg", noindex=False, actual=""):
-    enlaces = [("/plantilla-repaso/", 'Plantilla<span class="larga"> de Repaso</span>', ""), ("/dos-decimas/", "Dos Décimas", ""), ("/#contacto", "Contacto", "opc")]
+    enlaces = [("/dos-decimas/", "Dos Décimas", ""), ("/#contacto", "Contacto", "opc")]
     links = "".join(f'<a{f" class={chr(34)}{c}{chr(34)}" if c else ""} href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == actual else ""}>{t}</a>' for h, t, c in enlaces)
     return f'''<!doctype html>
 <html lang="es"><head>
@@ -510,7 +509,7 @@ def pie_ruvi(*scripts):
     return f'''<footer class="pie"><div class="in">
 <p class="grande" translate="no" aria-hidden="true">Ruvï</p>
 <div class="fila-pie"><span>Herramientas para preparar oposiciones. <a href="mailto:{CORREO}">{CORREO}</a></span>
-<nav aria-label="Legal"><a href="/plantilla-repaso/">Plantilla de Repaso</a><a href="/dos-decimas/">Dos Décimas</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav></div>
+<nav aria-label="Legal"><a href="/dos-decimas/">Dos Décimas</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav></div>
 </div></footer>
 ''' + "".join(scripts) + ENTRADAS_JS + "\n</body></html>"
 
@@ -853,34 +852,32 @@ _INICIO_PR = f'<img src="/img/app-inicio.png" alt="Pantalla de inicio de Plantil
 
 _PANT = lambda img, alt: f'<div class="movil"><img src="/img/{img}" alt="{alt}" width="780" height="1496"></div>'
 escribir("/", cabeza_ruvi("Ruvï · Herramientas para preparar oposiciones",
-  "Ruvï crea herramientas para preparar oposiciones: Plantilla de Repaso, tests tipo examen para academias, y Dos Décimas, tests de Policía Nacional para quien se prepara por su cuenta.", "/", actual="/")
+  "Ruvï crea herramientas para preparar oposiciones. Su app Dos Décimas tiene tests de Policía Nacional para quien se prepara por su cuenta.", "/", actual="/")
 + f'''
 <main>
 <section class="portada"><div class="in">
   <div>
     <h1 class="gancho">Herramientas para preparar <em>oposiciones</em>.</h1>
-    <p class="sub">Ruvï hace dos apps de test para Policía Nacional: <b>una para academias</b> y otra para quien se prepara por su cuenta. Con preguntas como las del examen y corregidas con la ley.</p>
-    <div class="btns"><a class="btn btn-p" href="/dos-decimas/">Me preparo por mi cuenta</a><a class="btn btn-s" href="/plantilla-repaso/">Tengo una academia</a></div>
+    <p class="sub">Ruvï hace <b>Dos Décimas</b>, la app de test de Policía Nacional para quien se prepara por su cuenta. Con preguntas como las del examen y corregidas con la ley.</p>
+    <div class="btns"><a class="btn btn-p" href="/dos-decimas/">Ver Dos Décimas</a><a class="btn btn-s" href="#contacto">Contacto</a></div>
   </div>
-  <div class="moviles">{_PANT("app-pregunta-dd.png", "Una pregunta en Dos Décimas, con la lupa que resalta las negaciones")}{_PANT("app-inicio.png", "Pantalla de inicio de Plantilla de Repaso, con los fallos por repasar y la última nota")}</div>
+  <div class="moviles">{_PANT("app-pregunta-dd.png", "Una pregunta en Dos Décimas, con la lupa que resalta las negaciones")}</div>
 </div></section>
 
 <section class="sec claro"><div class="in">
-  <div class="cabeza ent"><h2 class="tit">Una para cada forma de prepararse</h2></div>
+  <div class="cabeza ent"><h2 class="tit">Lo que hacemos</h2></div>
   <ol class="filas">
-    <li class="fila ent"><span class="n">01</span><div><span class="para">Para academias</span><h3>Plantilla de Repaso</h3><p>Vuestro temario convertido en tests tipo examen para vuestros alumnos, con las preguntas revisadas por vuestros profesores y corregidas con la ley.</p></div>
-      <div class="btns"><a class="btn btn-s" href="/plantilla-repaso/">Ver Plantilla de Repaso</a></div></li>
-    <li class="fila ent"><span class="n">02</span><div><span class="para">Para opositores</span><h3>Dos Décimas</h3><p>Para quien prepara Policía Nacional por su cuenta. Las preguntas siguen los 45 temas del temario oficial, con exámenes oficiales y un simulacro cada fin de semana. Pruébala 7 días gratis.</p></div>
+    <li class="fila ent"><span class="n">01</span><div><span class="para">Para opositores</span><h3>Dos Décimas</h3><p>Para quien prepara Policía Nacional por su cuenta. Las preguntas siguen los 45 temas del temario oficial, con exámenes oficiales y un simulacro cada fin de semana. Pruébala 7 días gratis.</p></div>
       <div class="btns"><a class="btn btn-p" href="/dos-decimas/">Ver Dos Décimas</a></div></li>
   </ol>
 </div></section>
 
 <section class="sec banda" id="nosotros"><div class="in partida ent">
   <h2 class="tit">Quiénes somos</h2>
-  <p>Soy Alejandro, opositor a Policía Nacional. Creé Plantilla de Repaso al echar en falta tests que se parecieran de verdad al examen, y después Dos Décimas para quien se prepara por su cuenta. Junto a mi socio, miembro de las Fuerzas y Cuerpos de Seguridad del Estado que también pasó por la oposición, fundamos Ruvï.</p>
+  <p>Soy Alejandro, opositor a Policía Nacional. Creé Dos Décimas al echar en falta tests que se parecieran de verdad al examen, para quien se prepara por su cuenta. Junto a mi socio, miembro de las Fuerzas y Cuerpos de Seguridad del Estado que también pasó por la oposición, fundamos Ruvï.</p>
 </div></section>
 
-{contacto_ruvi("¿Tienes una academia?", "Te enseñamos la app con tus temas en una videollamada de 15 minutos. El primer mes es gratis.")}
+{contacto_ruvi("Contacto", "¿Tienes una academia o quieres hablar con nosotros? Escríbenos.")}
 </main>
 ''' + pie_ruvi())
 
@@ -1485,7 +1482,11 @@ escribir("/dos-decimas/", f'''<!doctype html>
 </body></html>''')
 
 
-_MAPA = ["/", "/dos-decimas/", "/dos-decimas/test-gratis/", "/plantilla-repaso/", "/aviso-legal/", "/privacidad/"]
+# 12-12-2026: Plantilla de Repaso sale de la web. Sus direcciones antiguas llevan al inicio.
+_FUERA = '<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ruvï</title><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="https://ruvilab.es/"></head><body><p><a href="/">Ir a ruvilab.es</a></p></body></html>\n'
+escribir("/plantilla-repaso/", _FUERA)
+escribir("/tarifas/", _FUERA)
+_MAPA = ["/", "/dos-decimas/", "/dos-decimas/test-gratis/", "/aviso-legal/", "/privacidad/"]
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + "".join(f"  <url><loc>https://ruvilab.es{u}</loc></url>\n" for u in _MAPA) + "</urlset>\n", encoding="utf-8")
 (R / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /tarifas/\nDisallow: /dos-decimas/gracias/\n\nSitemap: https://ruvilab.es/sitemap.xml\n", encoding="utf-8")
