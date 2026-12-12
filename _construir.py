@@ -229,7 +229,6 @@ FAQ_DD = [
   ("¿Qué cubre y qué no?", "Cubre la prueba de conocimientos: tests de los 45 temas de la Escala Básica, 12 exámenes oficiales desde 2015 y un simulacro cada fin de semana. También te ayuda con las físicas, con el baremo oficial. No es un temario para estudiar desde cero: es para practicar lo que estudias. Tampoco incluye psicotécnicos ni la entrevista."),
   ("¿Funciona en el móvil?", "Sí. Se abre en el navegador del móvil o del ordenador y puedes añadirla a la pantalla de inicio como una app, sin pasar por ninguna tienda."),
   ("¿Puedo darme de baja cuando quiera?", "Sí, sin permanencia. Mantienes el acceso hasta el final de lo que ya pagaste. El curso completo es un pago único y no se renueva."),
-  ("¿Y si no me convence?", f"Tienes 14 días para desistir y te devolvemos todo, aunque ya la hayas usado. Basta con escribir a {DD_CORREO}."),
 ]
 
 QUIZ_JS = r'''<script>
@@ -815,10 +814,10 @@ escribir("/dos-decimas/anterior/", _cab_nueva + f"""
 </div></section>
 
 <section class="sec" id="planes"><div class="in">
-  <div class="cabeza-sec ent"><h2 class="titulo gira">Tarifas</h2><p class="gira">Todas incluyen lo mismo. Sin permanencia, con el IVA incluido y con 14 días para desistir.</p></div>
+  <div class="cabeza-sec ent"><h2 class="titulo gira">Tarifas</h2><p class="gira">Todas incluyen lo mismo. Sin permanencia y con el IVA incluido.</p></div>
   <div class="lista-tarifas" id="lista-tarifas"><div class="lt-in">
   <ul class="tarifas">{_tarifas_nueva()}</ul>
-  <p class="pie-tarifas">Pago seguro con Stripe: tus datos de tarjeta no llegan a nosotros. Tienes 14 días para desistir y te devolvemos todo. Paga con el mismo email con el que pruebas la app.</p>
+  <p class="pie-tarifas">Pago seguro con Stripe: tus datos de tarjeta no llegan a nosotros. Paga con el mismo email con el que pruebas la app.</p>
   </div></div>
 </div></section>
 
@@ -1465,7 +1464,7 @@ escribir("/dos-decimas/", f'''<!doctype html>
   <div class="v-opi-nav"><span class="v-opi-desliza">Desliza para ver más →</span><button type="button" aria-label="Opinión anterior" onclick="this.closest('.in').querySelector('.v-opis').scrollBy({{left:-460,behavior:'smooth'}})">←</button><button type="button" aria-label="Opinión siguiente" onclick="this.closest('.in').querySelector('.v-opis').scrollBy({{left:460,behavior:'smooth'}})">→</button></div>
 </div></section>
 <section class="v-planes" id="planes"><div class="in">
-  <div class="rev"><span class="eti">Tarifas</span><h2 class="v-tit">Pruébala gratis. <em>Sigue como Fundador.</em></h2><p class="v-sub">Sin permanencia, con el IVA incluido y con 14 días para desistir. Todas dan acceso a la app completa.</p></div>
+  <div class="rev"><span class="eti">Tarifas</span><h2 class="v-tit">Pruébala gratis. <em>Sigue como Fundador.</em></h2><p class="v-sub">Sin permanencia y con el IVA incluido. Todas dan acceso a la app completa.</p></div>
   {_TARIFA_FUND_V}
   <p class="v-otras rev">Otras opciones</p>
   <ul class="v-lista-t">{_TARIFAS_V}</ul>
