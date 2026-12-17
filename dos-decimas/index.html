@@ -532,10 +532,18 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var f=a.getAttribute("href");
     if(/buy\.stripe\.com|[?&]tarifas\b/.test(f))ddCuenta("clic_tarifa");else if(/#(prueba|empezar)$/.test(f))ddCuenta("clic_prueba");else if(/#planes$/.test(f)&&a.closest(".alta-cta"))ddCuenta("clic_tarifa");else if(/test-gratis/.test(f)&&pag!=="test-gratis")ddCuenta("clic_test")});
 })();
-</script><script>
+</script><style>/* 17-12: oferta «segunda semana por 1 €» dentro del aviso del formulario */
+.oferta1{display:block;margin:14px 0 12px;padding:16px;border:2px solid var(--cobre);border-radius:8px;font-weight:500}
+.oferta1-t{display:block;margin-bottom:6px;font-weight:800;font-size:1.1rem}
+.aviso .oferta1 a.oferta1-si{display:flex;width:100%;margin:14px 0 10px;background:var(--cobre);color:var(--sobre-cobre);text-decoration:none;box-sizing:border-box;min-height:52px;align-items:center;justify-content:center;padding:0 20px;border-radius:6px;font:800 1.05rem var(--f);font-stretch:85%;text-transform:uppercase;letter-spacing:.02em}
+.aviso .oferta1 a.oferta1-si:hover{background:var(--sobre-cobre);color:var(--crema)}
+.oferta1-no{display:block;text-align:center;font-weight:600;color:inherit}
+</style>
+<script>
 (function(){
   var Q=new URLSearchParams(location.search),LETRA=/^[a-z]$/.test(Q.get("a")||"")?Q.get("a"):null;
   var URL="https://lolqvimwnlikytbsnvsn.supabase.co/rest/v1/rpc/pedir_prueba",CLAVE="sb_publishable_JHbrAd6FUpp-js3O44kCjg_J6qPVFoL",APPDD="https://dosdecimas.ruvilab.es",CORREO="dosdecimas@ruvilab.es";
+  var OFERTA1="";   // 17-12: enlace de pago de Stripe «segunda semana por 1 €» (https://buy.stripe.com/…); vacío = sin oferta
   window.activarPrueba=function(f){if(!f||f.dataset.listo)return;f.dataset.listo=1;
     var b=f.querySelector("button[type=submit]"),m=f.querySelector(".aviso"),t=b.textContent;
     var aviso=function(html,ok){m.innerHTML=html;m.className="aviso "+(ok?"ok":"mal");m.hidden=false;m.focus&&m.setAttribute("tabindex","-1");m.focus()};
@@ -562,6 +570,23 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
         Array.prototype.forEach.call(f.children,function(c){if(c!==m)c.style.display="none"});   // deja solo el aviso (con display: el CSS de .campo y .btns gana a hidden)
         var nomEsc=nombre.split(" ")[0].replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});
         aviso("<b>¡Hecho"+(nomEsc?", "+nomEsc:"")+"! Tienes 7 días gratis.</b><br>Te acabamos de mandar un correo a <b>"+esc+"</b>. Ábrelo, pulsa el botón y elige tu contraseña: ya estás dentro.<br><span class=\"muted\" style=\"font-size:.9rem\">¿No te llega en un par de minutos? Mira en spam o <a href=\""+APPDD+"/?primera\">entra por aquí</a> con «Primera vez».</span><br><span class=\"muted\" style=\"font-size:.9rem\">¿Ya la habías probado antes? Escríbenos a "+CORREO+".</span>",true);
+        // 17-12: oferta «segunda semana por 1 €» nada más apuntarse (enlace de pago de Stripe: 1 € ahora y la mensual
+        // empieza a cobrarse a los 14 días). Sin OFERTA1 (vacío) todo sigue como antes: directo a la app.
+        if(OFERTA1){
+          var ofertaHtml=function(u){var entra=u||APPDD+"/?primera";
+            return "<b>¡Hecho"+(nomEsc?", "+nomEsc:"")+"! Tienes 7 días gratis.</b>"+
+            "<span class=\"oferta1\"><span class=\"oferta1-t\">Solo ahora: tu segunda semana por 1 €</span>"+
+            "Si te apuntas ahora, tienes 14 días en vez de 7 y la segunda semana te cuesta solo 1 €. Después sigues con la tarifa mensual, 10,99 € al mes. Cancelas cuando quieras, sin permanencia."+
+            "<a class=\"btn btn-p oferta1-si\" href=\""+OFERTA1+"?prefilled_email="+encodeURIComponent(correo)+"&locale=es\">Quiero 14 días por 1 €</a>"+
+            "<a class=\"oferta1-no\" href=\""+entra+"\">No, gracias: empezar mis 7 días gratis</a></span>"+
+            "<span class=\"muted\" style=\"font-size:.9rem\">También te hemos mandado el acceso a <b>"+esc+"</b>.</span>"};
+          aviso(ofertaHtml(null),true);window.ddCuenta&&ddCuenta("oferta1_vista");
+          entrada.then(function(x){var u=x&&x.entrar;if(typeof u!=="string"||u.indexOf(APPDD+"/?th=")!==0||/["<>\s]/.test(u))return;
+            try{sessionStorage.setItem("dd-entrar",u)}catch(e){}
+            aviso(ofertaHtml(u),true)});
+          m.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.oferta1-si");if(!a)return;window.ddCuenta&&ddCuenta("oferta1_clic")});
+          return;
+        }
         entrada.then(function(x){var u=x&&x.entrar;if(typeof u!=="string"||u.indexOf(APPDD+"/?th=")!==0||/["<>\s]/.test(u))return;
           aviso("<b>¡Hecho"+(nomEsc?", "+nomEsc:"")+"! Tienes 7 días gratis.</b><br>Te llevamos a la app ahora mismo…<br><a href=\""+u+"\" style=\"display:inline-block;margin-top:.6rem;font-weight:700\">Entrar ya</a><br><span class=\"muted\" style=\"font-size:.9rem\">También te hemos mandado el acceso a <b>"+esc+"</b>.</span>",true);
           setTimeout(function(){location.href=u},1500)});
@@ -650,6 +675,6 @@ var ua=navigator.userAgent||"";ver(/Android/i.test(ua)?"and":/iPhone|iPad|iPod/i
 })();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".v-menu-panel a");if(a){var d=a.closest("details");if(d)d.removeAttribute("open")}});</script>
-<script src="/dos-decimas/medicion.js?v=20261126b" defer></script>
+<script src="/dos-decimas/medicion.js?v=20261217" defer></script>
 <script src="/dos-decimas/procedencia.js"></script>
 </body></html>

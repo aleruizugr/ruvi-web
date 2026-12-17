@@ -3,7 +3,7 @@
    - El píxel solo se carga si la persona pulsa «Aceptar». Si rechaza o no contesta, no se carga nada de Meta.
    - La elección se guarda en este aparato y se puede cambiar con cualquier enlace que lleve data-cookies.
    - Eventos que manda (solo con permiso): PageView, TestTerminado, FormularioEmpezado, InitiateCheckout (pulsa tarifas),
-     Lead + CompleteRegistration (alta de la semana gratis). Nunca manda el email ni el nombre. */
+     Lead + CompleteRegistration (alta de la semana gratis), Purchase (pago de la segunda semana por 1 €, 17-12). Nunca manda el email ni el nombre. */
 (function(){
   var PIXEL="1168015229207719";   // ← número del píxel «Dos Décimas · web ruvilab.es» (Administrador de eventos de Meta)
   var CLAVE="dd-cookies-v1";
@@ -14,7 +14,12 @@
 
   var cola=[],activo=false;
   var MAPA={quiz_terminado:["c","TestTerminado"],test_terminado:["c","TestTerminado"],form_empezado:["c","FormularioEmpezado"],clic_tarifa:["s","InitiateCheckout"],form_enviado:["s","Lead","CompleteRegistration"]};
-  function manda(ev){var m=MAPA[ev];if(!m||!window.fbq)return;for(var i=1;i<m.length;i++){m[0]==="s"?fbq("track",m[i]):fbq("trackCustom",m[i])}}
+  function manda(ev){
+    // 17-12: pago de la oferta «segunda semana por 1 €» (página /dos-decimas/segunda-semana/). eventID = sesión de Stripe,
+    // para que Meta no lo cuente dos veces si también llega desde el servidor.
+    if(ev==="compra_oferta1"&&window.fbq){var sid=(/[?&]session_id=(cs_[A-Za-z0-9_]+)/.exec(location.search)||[])[1];
+      fbq("track","Purchase",{value:1,currency:"EUR",content_name:"Segunda semana por 1 euro"},sid?{eventID:sid}:undefined);return}
+    var m=MAPA[ev];if(!m||!window.fbq)return;for(var i=1;i<m.length;i++){m[0]==="s"?fbq("track",m[i]):fbq("trackCustom",m[i])}}
   // Engancha el contador propio de la web: cada evento que ya contamos también va al píxel (si hay permiso)
   var orig=window.ddCuenta;
   window.ddCuenta=function(ev){try{orig&&orig(ev)}catch(e){}if(activo)manda(ev);else cola.push(ev)};

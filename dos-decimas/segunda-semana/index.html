@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ya tienes tus 14 días · Dos Décimas</title>
+<meta name="description" content="Pago de la segunda semana completado. Entra en la app y empieza.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:title" content="Ya tienes tus 14 días · Dos Décimas">
+<meta property="og:description" content="Pago de la segunda semana completado. Entra en la app y empieza.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruvilab.es/dos-decimas/segunda-semana/">
+<meta property="og:image" content="https://ruvilab.es/img/dosdecimas-og-2026-12.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" type="image/png" href="/img/dosdecimas-favicon.png">
+<link rel="apple-touch-icon" href="/img/dosdecimas-apple-touch-icon.png">
+<link rel="preload" href="/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/panel.css?v=ef48bd7e">
+<script>document.documentElement.classList.add("js")</script>
+</head><body>
+<header class="cab"><div class="in">
+<a class="marca" href="/dos-decimas/" aria-label="Dos Décimas, inicio"><img src="/img/dosdecimas-logo.png?v=cd061bc4" alt="" width="34" height="34"><span class="nombre">Dos Décimas</span></a>
+<nav aria-label="Menú"><a class="opc" href="/dos-decimas/#como">Cómo funciona</a><a class="opc" href="/dos-decimas/test-gratis/">Test gratis</a><a class="btn-ruvi" href="/" title="Ir a la web de Ruvï"><img src="/img/ruvi-monograma.png?v=dad139e9" alt="" width="22" height="22">Ruvï</a><a class="btn btn-s" href="https://dosdecimas.ruvilab.es">Entrar</a></nav>
+</div></header>
+<main>
+<section class="texto-pag"><div class="in"><div>
+  <h1>¡Hecho! Tienes 14 días</h1>
+  <p class="lead">Tu pago de 1 € se ha completado y Stripe te enviará el recibo a tu email. Tus 7 días gratis y tu segunda semana ya están activos: no tienes que hacer nada más.</p>
+  <p>Al acabar los 14 días sigues con la tarifa mensual, 10,99 € al mes. Si no quieres seguir, cancelas cuando quieras escribiéndonos a dosdecimas@ruvilab.es, sin permanencia.</p>
+  <a class="btn btn-p" id="entrar1" href="https://dosdecimas.ruvilab.es/?primera">Entrar en Dos Décimas</a>
+  <p class="peq suave" style="margin-top:24px">Entra con <b>el mismo email</b> con el que te has apuntado. ¿Algún problema? Escríbenos a <a href="mailto:dosdecimas@ruvilab.es">dosdecimas@ruvilab.es</a>.</p>
+</div></div></section>
+</main>
+<footer class="pie"><div class="in">
+<p class="grande" translate="no">Dos Décimas</p>
+<div class="fila"><span>Tests de Policía Nacional, Escala Básica · Un proyecto de <a href="/">Ruvï</a> · <a href="mailto:dosdecimas@ruvilab.es">dosdecimas@ruvilab.es</a></span>
+<nav aria-label="Legal"><a href="https://dosdecimas.ruvilab.es">Entrar en la app</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/privacidad/#cookies" data-cookies>Cookies</a></nav></div>
+</div></footer>
+<script>
+(function(){
+  var U="https://lolqvimwnlikytbsnvsn.supabase.co/rest/v1/rpc/apuntar_web",K="sb_publishable_JHbrAd6FUpp-js3O44kCjg_J6qPVFoL",h=location.hostname;
+  var pag=/test-gratis/.test(location.pathname)?"test-gratis":/segunda-semana/.test(location.pathname)?"segunda-semana":/gracias/.test(location.pathname)?"gracias":"dos-decimas";
+  var ua=navigator.userAgent||"",r="";try{r=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+  var o=/Instagram/i.test(ua)||/instagram\./.test(r)?"instagram":/musical_ly|TikTok|Bytedance/i.test(ua)||/tiktok\./.test(r)?"tiktok":/FBAN|FBAV/.test(ua)||/facebook\.|(^|\.)fb\./.test(r)?"facebook":/google\./.test(r)?"google":/(^|\.)ruvilab\.es$/.test(r)?"interno":r?"otro":"directo";
+  // Anuncios: el enlace de cada anuncio lleva ?a= y una letra (a…h) y se cuenta como «anuncio-a»… (una letra, nada de la persona)
+  var an=/[?&]a=([a-h])(?:&|$)/.exec(location.search);if(an)o="anuncio-"+an[1];
+  // Enlaces cortos de redes (dosdecimas.es/test?o=nota, ?o=yt): palabra clave NOTA y YouTube (7-12-2026, migración 073)
+  var oq=/[?&]o=(nota|yt)(?:&|$)/.exec(location.search);if(oq)o=oq[1];
+  window.ddCuenta=function(ev){
+    if(!/^(www\.)?(ruvilab|dosdecimas)\.es$/.test(h))return;
+    try{fetch(U,{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({pagina:pag,evento:ev,origen:o}),keepalive:true}).catch(function(){})}catch(e){}
+  };
+  ddCuenta("visita");
+  // 17-12: compra de la oferta «segunda semana por 1 €» (Stripe vuelve aquí con ?session_id=)
+  // tras cargar medicion.js (defer), que engancha ddCuenta al píxel
+  if(/[?&]session_id=cs_/.test(location.search))addEventListener("load",function(){ddCuenta("compra_oferta1")});
+  // el enlace de un toque que dio la web al apuntarse (si sigue en esta pestaña)
+  try{var u=sessionStorage.getItem("dd-entrar");if(u&&u.indexOf("https://dosdecimas.ruvilab.es/?th=")===0&&!/["<>\s]/.test(u))document.getElementById("entrar1").href=u}catch(e){}
+  document.addEventListener("focusin",function(e){var t=e.target,f=t&&t.closest&&t.closest(".prueba-form");if(!f||f.dataset.empezado||!/^(nombre|email)$/.test(t.name||""))return;f.dataset.empezado="1";ddCuenta("form_empezado")});
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var f=a.getAttribute("href");
+    if(/buy\.stripe\.com/.test(f))ddCuenta("clic_tarifa");else if(/#(prueba|empezar)$/.test(f))ddCuenta("clic_prueba");else if(/#planes$/.test(f)&&a.closest(".alta-cta"))ddCuenta("clic_tarifa");else if(/test-gratis/.test(f)&&pag!=="test-gratis")ddCuenta("clic_test")});
+})();
+</script><script>
+(function(){
+  var ents=document.querySelectorAll(".ent"),ver=function(e){e.classList.add("visto")};
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ver(e.target);io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px"});ents.forEach(function(e){io.observe(e)})}
+  else ents.forEach(ver);
+  setTimeout(function(){ents.forEach(ver)},1500);
+})();
+</script>
+<script src="/dos-decimas/medicion.js?v=20261217" defer></script>
+<script src="/dos-decimas/procedencia.js"></script>
+</body></html>
