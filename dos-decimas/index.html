@@ -543,7 +543,7 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
 (function(){
   var Q=new URLSearchParams(location.search),LETRA=/^[a-z]$/.test(Q.get("a")||"")?Q.get("a"):null;
   var URL="https://lolqvimwnlikytbsnvsn.supabase.co/rest/v1/rpc/pedir_prueba",CLAVE="sb_publishable_JHbrAd6FUpp-js3O44kCjg_J6qPVFoL",APPDD="https://dosdecimas.ruvilab.es",CORREO="dosdecimas@ruvilab.es";
-  var OFERTA1="";   // 17-12: enlace de pago de Stripe «segunda semana por 1 €» (https://buy.stripe.com/…); vacío = sin oferta
+  var OFERTA1="https://buy.stripe.com/00w14p4NW02I62ugs304805";   // 17-12: enlace de pago de Stripe «segunda semana por 1 €» (https://buy.stripe.com/…); vacío = sin oferta
   window.activarPrueba=function(f){if(!f||f.dataset.listo)return;f.dataset.listo=1;
     var b=f.querySelector("button[type=submit]"),m=f.querySelector(".aviso"),t=b.textContent;
     var aviso=function(html,ok){m.innerHTML=html;m.className="aviso "+(ok?"ok":"mal");m.hidden=false;m.focus&&m.setAttribute("tabindex","-1");m.focus()};
