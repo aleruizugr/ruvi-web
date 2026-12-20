@@ -572,7 +572,9 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
         aviso("<b>¡Hecho"+(nomEsc?", "+nomEsc:"")+"! Tienes 7 días gratis.</b><br>Te acabamos de mandar un correo a <b>"+esc+"</b>. Ábrelo, pulsa el botón y elige tu contraseña: ya estás dentro.<br><span class=\"muted\" style=\"font-size:.9rem\">¿No te llega en un par de minutos? Mira en spam o <a href=\""+APPDD+"/?primera\">entra por aquí</a> con «Primera vez».</span><br><span class=\"muted\" style=\"font-size:.9rem\">¿Ya la habías probado antes? Escríbenos a "+CORREO+".</span>",true);
         // 17-12: oferta «segunda semana por 1 €» nada más apuntarse (enlace de pago de Stripe: 1 € ahora y la mensual
         // empieza a cobrarse a los 14 días). Sin OFERTA1 (vacío) todo sigue como antes: directo a la app.
-        if(OFERTA1){
+        // 20-12: solo a quien acaba de recibir la semana gratis (d.nuevo, migración 092): quien ya la tuvo no ve los 14 días
+        // (máximo 14 días gratis en total; al acabar su semana, la app le ofrece 7 días más por 1 €)
+        if(OFERTA1&&d&&d.nuevo===true){
           var ofertaHtml=function(u){var entra=u||APPDD+"/?primera";
             return "<b>¡Hecho"+(nomEsc?", "+nomEsc:"")+"! Tienes 7 días gratis.</b>"+
             "<span class=\"oferta1\"><span class=\"oferta1-t\">Solo ahora: tu segunda semana por 1 €</span>"+
