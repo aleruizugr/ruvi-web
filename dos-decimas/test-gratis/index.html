@@ -503,6 +503,10 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
     </form></template><script>
 (function(){
   var Q=new URLSearchParams(location.search),LETRA=/^[a-z]$/.test(Q.get("a")||"")?Q.get("a"):null;
+  // 093 (21-12): enlace de un Fundador (dosdecimas.es/c/<código> → ?inv=): se guarda 30 días en este aparato y, al apuntarse,
+  // se apunta en la base (apuntar_invitacion) para que su premio llegue cuando el compañero pague de verdad.
+  var INV=(function(){var ok=function(x){return /^[a-z0-9]{6,12}$/.test(x||"")},q=(Q.get("inv")||"").trim().toLowerCase();
+    try{if(ok(q)){localStorage.setItem("dd_inv",JSON.stringify({c:q,t:Date.now()}));return q}var g=JSON.parse(localStorage.getItem("dd_inv")||"null");if(g&&ok(g.c)&&Date.now()-g.t<30*864e5)return g.c}catch(e){}return ok(q)?q:null})();
   var URL="https://lolqvimwnlikytbsnvsn.supabase.co/rest/v1/rpc/pedir_prueba",CLAVE="sb_publishable_JHbrAd6FUpp-js3O44kCjg_J6qPVFoL",APPDD="https://dosdecimas.ruvilab.es",CORREO="dosdecimas@ruvilab.es";
   var OFERTA1="https://buy.stripe.com/00w14p4NW02I62ugs304805";   // 17-12: enlace de pago de Stripe «segunda semana por 1 €» (https://buy.stripe.com/…); vacío = sin oferta
   window.activarPrueba=function(f){if(!f||f.dataset.listo)return;f.dataset.listo=1;
@@ -519,6 +523,7 @@ h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
           // 27-11: como en la portada, si viene de un anuncio (?a=letra o utm_*) el alta lleva la procedencia para medirla
           utm_source:Q.get("utm_source")||(LETRA?"meta":null),utm_campaign:Q.get("utm_campaign")||null,utm_content:Q.get("utm_content")||LETRA})
       }).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(d){
+        if(INV&&d&&(d.nuevo===true||d.estado==="en_espera")){try{fetch(URL.replace("/pedir_prueba","/apuntar_invitacion"),{method:"POST",headers:{"apikey":CLAVE,"Authorization":"Bearer "+CLAVE,"Content-Type":"application/json"},body:JSON.stringify({correo:correo,codigo:INV}),keepalive:true}).catch(function(){})}catch(e){}}
         var esc=correo.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]});
         // función bienvenida-dos-decimas: manda la bienvenida si de verdad acaba de recibir el alta o, si se ha
         // quedado en espera, avisa al dueño para que la dé a mano (migración 027)
