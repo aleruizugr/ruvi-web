@@ -2,7 +2,7 @@
    Para que los avisos de semana gratis y de pago digan siempre dónde nos vio la persona, sin preguntárselo.
    - Mira, por este orden: ?o= (lo pone este mismo archivo al pasar de una página a otra), la letra del anuncio
      (?a= o utm_content), y si no, el navegador o la página anterior (Instagram, TikTok, Facebook, Google…).
-   - No guarda nada en el aparato (ni cookies ni almacenamiento): el dato viaja solo en el enlace, al pulsar uno que
+   - No guarda nada en el aparato (ni cookies ni almacenamiento; el código de invitación solo lo lee): el dato viaja solo en el enlace, al pulsar uno que
      lleva a otra página de Dos Décimas o a la app. La app lo pasa a Stripe; el formulario, a pedir_prueba.
    - Es solo una etiqueta de canal (instagram, anuncio-s1…): nada de la persona. */
 (function(){
@@ -14,6 +14,10 @@
     /(^|\.)(ruvilab|dosdecimas)\.es$/.test(r)?"ruvilab":r?"otra-web":"directo";
   var p=bien(Q.get("o"))||(ad?"anuncio-"+ad:null)||red;
   window.ddProcedencia=p;
+  // 29-12: código de «Invita a un compañero» (?inv= o el que la portada guarda 30 días en dd_inv). También va en el enlace:
+  // si no, a quien paga directamente en Tarifas, sin semana gratis, no se le reconocía quién le invitó.
+  var codigo=function(){var ok=function(x){return /^[a-z0-9]{6,12}$/.test(x||"")},q=(Q.get("inv")||"").trim().toLowerCase();if(ok(q))return q;
+    try{var g=JSON.parse(localStorage.getItem("dd_inv")||"null");if(g&&ok(g.c)&&Date.now()-g.t<30*864e5)return g.c}catch(e){}return null};
   // Al pulsar un enlace a otra página de Dos Décimas o a la app, el dato va en el enlace (?o=…)
   document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
     try{var u=new URL(a.getAttribute("href"),location.href);
@@ -21,6 +25,7 @@
       if(!app&&!web)return;
       if(u.origin===location.origin&&u.pathname===location.pathname)return;   // anclas de esta misma página
       if(/\.(html|pdf)$/.test(u.pathname)&&app)return;                       // privacidad y documentos de la app
-      if(u.searchParams.has("o"))return;
-      u.searchParams.set("o",p);a.setAttribute("href",u.toString())}catch(x){}},true);
+      var inv=codigo();if(inv&&!u.searchParams.has("inv"))u.searchParams.set("inv",inv);
+      if(!u.searchParams.has("o"))u.searchParams.set("o",p);
+      a.setAttribute("href",u.toString())}catch(x){}},true);
 })();
