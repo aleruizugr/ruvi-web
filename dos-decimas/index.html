@@ -324,7 +324,7 @@ h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.025em}
   // Quien viene de un anuncio ve primero la opinión de ese anuncio, también arriba del todo
   var L={a:"Enrique C.",b:"María Jesús S.",c:"Cris L."}[new URLSearchParams(location.search).get("a")],u=document.querySelector(".opis");
   if(L){var li=[].filter.call(u.children,function(x){return x.dataset.n===L})[0];if(li)u.insertBefore(li,u.firstChild)}
-  var v=document.querySelector(".voz"),o=u.firstElementChild;v.querySelector("span").textContent=o.querySelector(".op-frase").textContent;v.querySelector("cite").textContent=o.dataset.n;u.appendChild(o); // ya se lee arriba: en la lista va la última
+  var v=document.querySelector(".voz"),o=u.firstElementChild;v.querySelector("span").textContent=o.querySelector(".op-frase").textContent;v.querySelector("cite").textContent=o.dataset.n; // 29-12 (Alejandro): la destacada arriba es también la primera de la lista
   var f=document.querySelector(".fija"),h=document.querySelector(".hero .alta"),fin=document.querySelector(".fin");
   function pinta(){f.hidden=!!document.querySelector(".dd-ck")||h.getBoundingClientRect().bottom>0||fin.getBoundingClientRect().top<innerHeight}
   addEventListener("scroll",pinta,{passive:true});pinta();
