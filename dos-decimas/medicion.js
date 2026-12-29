@@ -47,7 +47,7 @@
     if(document.querySelector(".dd-ck"))return;
     if(!document.getElementById("dd-ck-css")){var st=document.createElement("style");st.id="dd-ck-css";st.textContent=css;document.head.appendChild(st)}
     var d=document.createElement("div");d.className="dd-ck";d.setAttribute("role","region");d.setAttribute("aria-label","Aviso de cookies");
-    d.innerHTML="<div class=\"dd-ck-in\"><p class=\"dd-ck-t\"><b>Esta web usa cookies</b>Usamos cookies propias, necesarias para que la web funcione, y, si las aceptas, cookies de terceros (Meta) para medir nuestros anuncios y mostrarte publicidad relacionada. Puedes aceptarlas, rechazarlas o configurarlas. <a href=\"/privacidad/#cookies\">Más información</a></p>"+
+    d.innerHTML="<div class=\"dd-ck-in\"><p class=\"dd-ck-t\"><b>Esta web usa cookies</b>Usamos cookies propias necesarias y, si las aceptas, de Meta para medir nuestros anuncios y mostrarte publicidad. <a href=\"/privacidad/#cookies\">Más información</a></p>"+
       "<div class=\"dd-ck-b\"><button type=\"button\" class=\"no\">Rechazar</button><button type=\"button\" class=\"cf\" aria-expanded=\"false\">Configurar</button><button type=\"button\" class=\"si\">Aceptar</button></div>"+
       "<div class=\"dd-ck-conf\" hidden><label><input type=\"checkbox\" checked disabled> <span><b>Necesarias</b>: guardan tu elección sobre las cookies. Siempre activas.</span></label>"+
       "<label><input type=\"checkbox\" class=\"pub\"> <span><b>Publicidad (Meta)</b>: miden qué anuncios de Facebook e Instagram te han traído.</span></label>"+

@@ -144,6 +144,10 @@ h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.025em}
 .opi,.prueba-ya,.precios,.v-ins,.faq,.hist,.fin{padding-block:48px!important}.opis{margin-top:24px}
 }
 .hist .tit{margin-top:clamp(40px,5vw,76px)}
+.opis{align-items:stretch}
+.dd-ck{background:#1E1A18!important;color:#fff!important;border-color:#3A3431!important}.dd-ck a{color:#fff!important}.dd-ck button{color:#fff!important;border-color:#8A827C!important}.dd-ck button:hover{background:#322C29!important}
+@media (max-width:560px){.dd-ck .dd-ck-in{padding:10px 16px!important}.dd-ck .dd-ck-t{flex:1 1 100%!important;min-width:0}.dd-ck-b button{min-width:0;padding:0 4px!important;font-size:.85rem!important}}
+@media (max-width:350px){.datos ul{gap:8px!important;font-size:.8rem!important}.datos li{min-width:0}.datos b{font-size:.86rem!important}}
 .f-mov{position:relative;border:5px solid var(--negro);border-radius:22px;overflow:hidden;background:var(--papel-0);box-shadow:0 18px 36px var(--sombra-c)}
 .f-mov img{display:block;width:100%;height:auto}
 .f-aro{position:absolute;border:3px solid var(--cobre);border-radius:12px;box-shadow:0 0 0 4px var(--aro-c)}
@@ -320,7 +324,7 @@ h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.025em}
   // Quien viene de un anuncio ve primero la opinión de ese anuncio, también arriba del todo
   var L={a:"Enrique C.",b:"María Jesús S.",c:"Cris L."}[new URLSearchParams(location.search).get("a")],u=document.querySelector(".opis");
   if(L){var li=[].filter.call(u.children,function(x){return x.dataset.n===L})[0];if(li)u.insertBefore(li,u.firstChild)}
-  var v=document.querySelector(".voz"),o=u.firstElementChild;v.querySelector("span").textContent=o.querySelector(".op-frase").textContent;v.querySelector("cite").textContent=o.dataset.n;
+  var v=document.querySelector(".voz"),o=u.firstElementChild;v.querySelector("span").textContent=o.querySelector(".op-frase").textContent;v.querySelector("cite").textContent=o.dataset.n;u.appendChild(o); // ya se lee arriba: en la lista va la última
   var f=document.querySelector(".fija"),h=document.querySelector(".hero .alta"),fin=document.querySelector(".fin");
   function pinta(){f.hidden=!!document.querySelector(".dd-ck")||h.getBoundingClientRect().bottom>0||fin.getBoundingClientRect().top<innerHeight}
   addEventListener("scroll",pinta,{passive:true});pinta();
@@ -402,7 +406,7 @@ h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.02;letter-spacing:-.025em}
     var abre=new Date(lunes.getTime()+4*864e5+14*36e5),cierra=new Date(lunes.getTime()+6*864e5+21*36e5);
     if(a>=cierra)abre=new Date(abre.getTime()+7*864e5);
     var abierto=a>=abre&&a<cierra,ms=(abierto?cierra:abre)-a,m=Math.max(1,Math.ceil(ms/6e4)),dd=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
-    var t=dd>0?dd+(dd===1?" día":" días")+(h?" y "+h+" h":""):h>0?h+" h"+(mi?" "+mi+" min":""):mi+" min";
+    var t=dd>0?dd+(dd===1?" día":" días")+(h?" y "+h+"\u00a0h":""):h>0?h+" h"+(mi?" "+mi+" min":""):mi+" min";
     return{abierto:abierto,texto:abierto?"El simulacro está abierto: cierra en ":"El próximo simulacro abre en ",tiempo:t}};
   function pinta(){var r=ddSimulacro(madrid());es.forEach(function(e){e.innerHTML=r.texto+"<b>"+r.tiempo+"</b>";e.classList.toggle("abierto",r.abierto);e.hidden=false})}
   pinta();setInterval(pinta,30000);
@@ -420,6 +424,6 @@ var ua=navigator.userAgent||"";ver(/Android/i.test(ua)?"and":/iPhone|iPad|iPod/i
 })();
 </script>
 <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".v-menu-panel a");if(a){var d=a.closest("details");if(d)d.removeAttribute("open")}});</script>
-<script src="/dos-decimas/medicion.js?v=20261217" defer></script>
+<script src="/dos-decimas/medicion.js?v=20261229" defer></script>
 <script src="/dos-decimas/procedencia.js"></script>
 </body></html>
