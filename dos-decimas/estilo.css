@@ -1,0 +1,14 @@
+/* 29-12-2026 · Mismo aire que la portada nueva en las páginas de Dos Décimas (tests, simulacro y páginas de después de pagar).
+   Se carga la última y solo cambia letra, fondo, botones y esquinas: nada de textos ni de funcionamiento. */
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(/fuentes/archivo.woff2) format("woff2")}
+:root{--fd:"Archivo",system-ui,sans-serif;--ft:"Archivo",system-ui,sans-serif;--noche:#131110;--negro:#131110;--cobre:#E0A575;--brasa-1:transparent;--brasa-2:transparent;
+  --r-control:10px;--r-caja:14px;--r-media:14px;--crema:#fff;--crema-2:#C9C3BD}
+body h1,body h2,body .v-tit{font-family:var(--fd)!important;font-stretch:118%!important;font-weight:800!important;letter-spacing:-.02em!important;text-transform:none;text-wrap:balance}
+body,body p,body li,body a,body button{font-stretch:100%}body h1{line-height:1.05!important}body h3{letter-spacing:-.01em;text-transform:none}
+.v-portada{background:var(--noche)}
+.v-cierre h2{color:#fff}.v-gigante{display:none}
+.v-marca{letter-spacing:-.01em}
+/* páginas de después de pagar (usan panel.css) */
+.cab .btn,.btn.btn-p{text-transform:none;border-radius:10px;letter-spacing:0;font-family:var(--fd)}
+.btn.btn-p{background:var(--cobre);color:#131110;margin-top:20px}
+@media (max-width:600px){.v-portada h1,main h1{font-size:1.9rem!important}}
