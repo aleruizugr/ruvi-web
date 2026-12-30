@@ -2,73 +2,82 @@
 <html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ruvï · Herramientas para preparar oposiciones</title>
-<meta name="description" content="Ruvï crea herramientas para preparar oposiciones. Su app Dos Décimas tiene tests de Policía Nacional para quien se prepara por su cuenta.">
-
-<meta name="theme-color" content="#0D0B0A">
-<meta property="og:title" content="Ruvï · Herramientas para preparar oposiciones">
-<meta property="og:description" content="Ruvï crea herramientas para preparar oposiciones. Su app Dos Décimas tiene tests de Policía Nacional para quien se prepara por su cuenta.">
+<title>Ruvï · Ordena tu negocio. Hazlo crecer.</title>
+<meta name="description" content="Ruvï centraliza la gestión de tu negocio en un panel a medida e impulsa su crecimiento en redes sociales.">
+<meta name="theme-color" content="#131110">
+<meta property="og:title" content="Ruvï · Ordena tu negocio. Hazlo crecer.">
+<meta property="og:description" content="Ruvï centraliza la gestión de tu negocio en un panel a medida e impulsa su crecimiento en redes sociales.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ruvilab.es/">
-<meta property="og:image" content="https://ruvilab.es/img/ruvi-og.jpg">
+<meta property="og:image" content="https://ruvilab.es/img/ruvi-og-2027.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preload" href="/fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fuentes/fuentes.css?v=5a8d7554">
-<link rel="stylesheet" href="/ruvi.css?v=08538629">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/portada.css?v=1109ebbb">
 </head><body>
+<a class="salta" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="in">
 <a class="marca" href="/" aria-label="Ruvï, inicio"><img src="/img/ruvi-monograma.png?v=dad139e9" alt="" width="32" height="32"><span>Ruvï</span></a>
-<nav aria-label="Menú"><a href="/dos-decimas/">Dos Décimas</a><a class="opc" href="/academias/">Ruvïpanel</a><a class="opc" href="/#contacto">Contacto</a><a class="entrar" href="https://dosdecimas.ruvilab.es">Entrar</a></nav>
+<nav aria-label="Menú"><a href="#servicios">Servicios</a><a href="#como">Cómo trabajamos</a><a href="#ejemplo">Ejemplo</a><a href="#preguntas">Preguntas</a><a class="btn btn-p" href="#contacto">Hablemos</a></nav>
 </div></header>
-<main>
-<section class="portada"><div class="in">
-  <div>
-    <h1 class="gancho">Herramientas para preparar <em>oposiciones</em>.</h1>
-    <p class="sub">Ruvï hace <b>Dos Décimas</b>, la app de test de Policía Nacional para quien se prepara por su cuenta, y <b>Ruvïpanel</b>, el panel para academias que avisa de qué alumnos están dejando de venir.</p>
-    <div class="btns"><a class="btn btn-p" href="/dos-decimas/">Ver Dos Décimas</a><a class="btn btn-s" href="/academias/">Ver Ruvïpanel</a></div>
-  </div>
-  <div class="moviles"><div class="movil"><img src="/img/dd-pregunta-2026-12.jpg?v=0e8012d4" alt="Una pregunta en Dos Décimas, con la lupa que resalta las negaciones" width="780" height="1496"></div><div class="movil"><img src="/img/panel-hoy.jpg?v=b0c7546e" alt="Ruvïpanel con datos de ejemplo: alumnos activos esta semana y estado de la academia" width="780" height="1496"></div></div>
+<main id="contenido">
+<section class="hero"><div class="in">
+ <div class="hero-t">
+  <h1>Ordena tu negocio. <span>Hazlo&nbsp;crecer.</span></h1>
+  <div class="hero-b"><p>Centralizamos tu gestión en un panel a medida e impulsamos tu crecimiento en redes sociales, con contenido pensado para captar nuevos clientes.</p>
+  <div class="btns"><a class="btn btn-p" href="#contacto">Cuéntanos tu negocio</a><a class="btn btn-s" href="#servicios">Ver servicios</a></div></div>
+ </div>
+ <div class="demo" id="ejemplo">
+  <div class="caso"><h2>¿Cuál es tu negocio? <span>Así podría ser tu panel.</span></h2></div>
+  <div class="negs" role="group" aria-label="Elige tu tipo de negocio"><button type="button" data-n="peluqueria" aria-pressed="true">Peluquería</button><button type="button" data-n="taller" aria-pressed="false">Taller</button><button type="button" data-n="gimnasio" aria-pressed="false">Gimnasio</button><button type="button" data-n="academia" aria-pressed="false">Academia</button></div>
+  <div class="barra"><p id="d-txt" aria-live="polite">Ves qué clientes han dejado de venir, quién tiene un pago pendiente y qué huecos ofrecer.</p>
+  <div class="sect" role="group" aria-label="Elige una pantalla del panel"><button type="button" data-s="hoy" aria-pressed="true">Hoy</button><button type="button" data-s="alumnos" aria-pressed="false">Clientes</button><button type="button" data-s="numeros" aria-pressed="false">Cobros</button></div></div>
+  <div class="pantalla"><picture><source id="d-mov" media="(max-width:720px)" srcset="/img/panel-real/peluqueria-hoy-movil.webp?v=3fde6874" width="780" height="1560"><img id="d-img" src="/img/panel-real/peluqueria-hoy.webp?v=40899543" alt="Panel de Ruvï para una peluquería, pantalla Hoy, con datos de ejemplo" width="2200" height="1424" fetchpriority="high"></picture></div>
+  <p class="nota">Ejemplos con datos inventados. Cada panel se adapta al negocio. <a href="#contacto">¿No ves el tuyo? Cuéntanoslo.</a><a id="d-aca" href="/academias/" hidden>Ver el panel para academias</a></p>
+ </div>
 </div></section>
 
-<section class="sec claro"><div class="in">
-  <div class="cabeza ent"><h2 class="tit">Lo que hacemos</h2></div>
-  <ol class="filas">
-    <li class="fila ent"><span class="n">01</span><div><span class="para">Para opositores</span><h3>Dos Décimas</h3><p>Para quien prepara Policía Nacional por su cuenta. Las preguntas siguen los 45 temas del temario oficial, con exámenes oficiales y un simulacro cada fin de semana. Pruébala 7 días gratis.</p></div>
-      <div class="btns"><a class="btn btn-p" href="/dos-decimas/">Ver Dos Décimas</a></div></li>
-    <li class="fila ent"><span class="n">02</span><div><span class="para">Para academias</span><h3>Ruvïpanel</h3><p>Para la dirección y los profesores de una academia de oposiciones. Avisa de qué alumnos están dejando de venir y por qué, reúne la historia de cada uno y nada sale hacia un alumno sin el visto bueno de la dirección.</p></div>
-      <div class="btns"><a class="btn btn-p" href="/academias/">Ver Ruvïpanel</a></div></li>
-  </ol>
+<section class="sec luz" id="servicios"><div class="in">
+ <div class="cabeza"><h2>Un negocio ordenado crece mejor. <span>Nos ocupamos de las dos cosas.</span></h2></div>
+ <div class="serv">
+  <div><h3>Gestión</h3><p>Un panel hecho para tu forma de trabajar, con la información necesaria para decidir a tiempo.</p><ul><li>Clientes, pagos, equipo y tareas en un único lugar</li><li>Avisos de lo que necesita atención, con su motivo</li><li>Mensajes preparados que tú apruebas</li><li>Desde el móvil o el ordenador</li></ul></div>
+  <div><h3>Redes sociales</h3><p>Una estrategia de contenido orientada a captar nuevos clientes, de la idea a la publicación.</p><ul><li>Plan de contenido para tu negocio</li><li>Guion, edición y diseño de cada pieza</li><li>Publicación después de tu visto bueno</li><li>Seguimiento de lo que funciona</li></ul></div>
+ </div>
 </div></section>
 
-<section class="sec banda" id="nosotros"><div class="in partida ent">
-  <h2 class="tit">Quiénes somos</h2>
-  <div class="texto" style="display:grid;gap:18px"><p>Soy Alejandro, opositor a Policía Nacional. Junto a mi socio, miembro de las Fuerzas y Cuerpos de Seguridad del Estado que también pasó por la oposición, fundamos Ruvï y creamos sus dos herramientas.</p> <p><b>Dos Décimas</b>, la app de test para quien prepara Policía Nacional por su cuenta: preguntas como las del examen, corregidas con la ley, y un simulacro cada fin de semana.</p> <p><b>Ruvïpanel</b>, la herramienta de seguimiento para la dirección de academias de oposiciones. Detecta a tiempo a los alumnos en riesgo de abandono, explica el motivo y propone la actuación más adecuada en cada caso. Centraliza el historial académico de cada alumno, y ninguna comunicación llega al alumno sin la aprobación de la dirección.</p></div>
+<section class="sec gris"><div class="in">
+ <div class="cabeza"><h2>Tus redes, con un plan detrás. <span>Cada publicación responde a un objetivo.</span></h2></div>
+ <div class="tres clara"><div><h3>Que te conozcan</h3><p>Contenido pensado para llegar a personas que todavía no saben que existes.</p></div><div><h3>Que confíen en ti</h3><p>Tu trabajo, tu equipo y tu forma de hacer las cosas, contados con claridad.</p></div><div><h3>Que te escriban</h3><p>Un siguiente paso sencillo en cada pieza. La ves antes de que salga y decides si se publica.</p></div></div>
 </div></section>
 
-<section class="sec noche contacto" id="contacto"><div class="in">
-  <div class="ent"><h2 class="tit">Contacto</h2><p class="sub">¿Tienes una academia o quieres hablar con nosotros? Escríbenos.</p></div>
-  <div class="ent">
-    <div class="btns"><a class="btn btn-p" href="mailto:hola@ruvilab.es?subject=Contacto%20desde%20ruvilab.es&body=Hola%3A%0A%0AOs%20escribo%20desde%20ruvilab.es.%0A%0AAcademia%3A%20%0ACiudad%3A%20%0AN%C3%BAmero%20de%20alumnos%3A%20%0ATel%C3%A9fono%20de%20contacto%3A%20%0AMejor%20d%C3%ADa%20y%20hora%20para%20la%20videollamada%3A%20%0A%0AGracias.">Escribir un correo</a><a class="btn btn-s" href="https://wa.me/34669767570?text=Hola%2C%20os%20escribo%20desde%20ruvilab.es.%20" target="_blank" rel="noopener">WhatsApp</a></div>
-    <p class="datos"><a href="mailto:hola@ruvilab.es">hola@ruvilab.es</a>. <span style="white-space:nowrap">669 767 570</span></p>
-  </div>
+<section class="sec ia"><div class="in">
+ <p class="grande"><b>Un panel a medida, al alcance de cualquier negocio.</b> Nos apoyamos en la inteligencia artificial para diseñarlo y construirlo. Las decisiones las tomas tú.</p>
+ <div class="tres"><div><h3>Prepara</h3><p>Reúne la información y deja listo el mensaje para cada caso.</p></div><div><h3>Explica</h3><p>Cada aviso indica su motivo, para que sepas por qué aparece.</p></div><div><h3>Tú decides</h3><p>Ningún mensaje ni publicación sale sin tu aprobación.</p></div></div>
+</div></section>
+
+<section class="sec luz" id="como"><div class="in">
+ <div class="cabeza"><h2>Cómo trabajamos</h2></div>
+ <ol class="pasos"><li><h3>Te escuchamos</h3><p>Una videollamada para entender cómo trabajas y qué te quita más tiempo.</p></li><li><h3>Te lo proponemos</h3><p>Qué ordenaríamos primero y cómo lo haríamos en tu negocio.</p></li><li><h3>Lo construimos</h3><p>Preparamos tu panel o tu plan de contenido y lo ajustamos contigo.</p></li><li><h3>Seguimos contigo</h3><p>Revisamos los resultados y mejoramos lo que haga falta.</p></li></ol>
+</div></section>
+
+<section class="sec gris" id="preguntas"><div class="in faq">
+ <h2>Preguntas frecuentes</h2>
+ <div><details><summary>¿Sirve para mi tipo de negocio?</summary><p>Si tienes clientes, citas, cobros o un equipo que coordinar, probablemente sí. En la primera videollamada te decimos con claridad si podemos ayudarte.</p></details>
+ <details><summary>¿Puedo contratar solo la gestión o solo las redes?</summary><p>Sí. Son dos servicios independientes, y puedes empezar por el que más necesites.</p></details>
+ <details><summary>¿Dónde usáis la inteligencia artificial?</summary><p>En nuestro trabajo: nos ayuda a diseñar y construir tu panel. Los avisos funcionan con reglas claras que acordamos contigo, y ningún mensaje ni publicación sale sin tu aprobación.</p></details>
+ <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesite tu negocio. Cuéntanos cómo trabajas y lo vemos contigo.</p></details>
+ <details><summary>¿Quién está detrás de Ruvï?</summary><p>Somos dos socios. Hablas directamente con quienes hacen el trabajo, de principio a fin.</p></details></div>
+</div></section>
+
+<section class="sec fin" id="contacto"><div class="in">
+ <div><h2>Cuéntanos cómo trabajas hoy.</h2><p>Te diremos qué ordenaríamos primero y si podemos ayudarte.</p></div>
+ <div><div class="btns"><a class="btn btn-p" href="https://wa.me/34669767570?text=Hola%2C%20os%20escribo%20desde%20ruvilab.es.%20" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn-s" href="mailto:hola@ruvilab.es?subject=Contacto%20desde%20ruvilab.es&amp;body=Hola%3A%0A%0AMi%20negocio%3A%20%0AQu%C3%A9%20me%20gustar%C3%ADa%20ordenar%20o%20mejorar%3A%20%0ATel%C3%A9fono%3A%20%0A%0AGracias.">Enviar un correo</a></div><p class="datos"><a href="mailto:hola@ruvilab.es">hola@ruvilab.es</a>, <a href="tel:+34669767570" style="white-space:nowrap">669 767 570</a></p></div>
 </div></section>
 </main>
-<footer class="pie"><div class="in">
-<p class="grande" translate="no" aria-hidden="true">Ruvï</p>
-<div class="fila-pie"><span>Herramientas para preparar oposiciones. <a href="mailto:hola@ruvilab.es">hola@ruvilab.es</a></span>
-<nav aria-label="Legal"><a href="/dos-decimas/">Dos Décimas</a><a href="/academias/">Ruvïpanel</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav></div>
-</div></footer>
-<script>
-(function(){
-  var ents=document.querySelectorAll(".ent"),ver=function(e){e.classList.add("visto")};
-  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ver(e.target);io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px"});ents.forEach(function(e){io.observe(e)})}
-  else ents.forEach(ver);
-  setTimeout(function(){ents.forEach(ver)},1500);
-})();
-</script>
+<footer class="pie"><div class="in"><a class="marca" href="/" style="color:#fff"><img src="/img/ruvi-monograma.png?v=dad139e9" alt="" width="28" height="28"><span>Ruvï</span></a>
+<nav aria-label="Pie"><a href="/academias/">Academias</a><a href="/dos-decimas/">Dos Décimas</a><a href="https://dosdecimas.ruvilab.es">Entrar en Dos Décimas</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav></div></footer>
+<script src="/portada.js?v=5e0a1c52" defer></script>
 </body></html>
