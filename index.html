@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/portada.css?v=4dc5c3c4">
+<link rel="stylesheet" href="/portada.css?v=e9931433">
 </head><body>
 <a class="salta" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="in">
@@ -75,16 +75,17 @@
 
 <section class="sec fin" id="contacto"><div class="in">
  <div><h2>Cuéntanos tu negocio.</h2><p>Tres preguntas para conocer tu caso. Te diremos por dónde empezar y si podemos ayudarte.</p></div>
- <form id="f" novalidate>
-  <fieldset><legend>¿A qué se dedica tu negocio?</legend><div class="ops tres3"><label><input type="radio" name="negocio" value="Peluquería"><span>Peluquería</span></label><label><input type="radio" name="negocio" value="Taller"><span>Taller</span></label><label><input type="radio" name="negocio" value="Gimnasio"><span>Gimnasio</span></label><label><input type="radio" name="negocio" value="Academia"><span>Academia</span></label><label><input type="radio" name="negocio" value="Comercio"><span>Comercio</span></label><label><input type="radio" name="negocio" value="Otro sector"><span>Otro sector</span></label></div><p class="err" id="e-g" role="alert" hidden>Selecciona el sector de tu negocio.</p></fieldset>
-  <fieldset><legend>¿Qué te gustaría mejorar? <small>Una o varias</small></legend><div class="ops"><label><input type="checkbox" name="mejora" value="Gestión de clientes"><span>Gestión de clientes</span></label><label><input type="checkbox" name="mejora" value="Cobros y pagos"><span>Cobros y pagos</span></label><label><input type="checkbox" name="mejora" value="Equipo y tareas"><span>Equipo y tareas</span></label><label><input type="checkbox" name="mejora" value="Redes sociales"><span>Redes sociales</span></label></div></fieldset>
-  <fieldset><legend>¿Cuántas personas forman el equipo?</legend><div class="ops tres3"><label><input type="radio" name="equipo" value="Solo yo"><span>Solo yo</span></label><label><input type="radio" name="equipo" value="De 2 a 5"><span>De 2 a 5</span></label><label><input type="radio" name="equipo" value="Más de 5"><span>Más de 5</span></label></div></fieldset>
-  <button class="btn btn-p" type="submit">Enviar por WhatsApp</button>
-  <p class="datos">Se abre WhatsApp con el mensaje ya escrito. ¿Prefieres el correo? <a href="mailto:hola@ruvilab.es?subject=Contacto%20desde%20ruvilab.es">hola@ruvilab.es</a></p>
- </form>
+ <div id="f" class="form" role="group" aria-label="Cuéntanos tu negocio">
+  <div class="guia"><button type="button" id="f-v" hidden>Atrás</button><span id="f-p">Pregunta 1 de 3</span></div>
+  <div class="paso" data-k="Negocio"><h3 tabindex="-1">¿A qué se dedica tu negocio?</h3><div class="ops"><button type="button" aria-pressed="false">Peluquería</button><button type="button" aria-pressed="false">Taller</button><button type="button" aria-pressed="false">Gimnasio</button><button type="button" aria-pressed="false">Academia</button><button type="button" aria-pressed="false">Comercio</button><button type="button" aria-pressed="false">Otro sector</button></div></div>
+  <div class="paso" data-k="Quiero mejorar" hidden><h3 tabindex="-1">¿Qué te gustaría mejorar?</h3><div class="ops impar"><button type="button" aria-pressed="false">Gestión de clientes</button><button type="button" aria-pressed="false">Cobros y pagos</button><button type="button" aria-pressed="false">Equipo y tareas</button><button type="button" aria-pressed="false">Redes sociales</button><button type="button" aria-pressed="false">Todo lo anterior</button></div></div>
+  <div class="paso" data-k="Equipo" hidden><h3 tabindex="-1">¿Cuántas personas sois?</h3><div class="ops una"><button type="button" aria-pressed="false">Solo yo</button><button type="button" aria-pressed="false">De 2 a 5</button><button type="button" aria-pressed="false">Más de 5</button></div></div>
+  <div class="paso" hidden><h3 tabindex="-1">Listo. Este es tu mensaje.</h3><dl id="f-r"></dl><a class="btn btn-p" id="f-w" href="https://wa.me/34669767570">Enviar por WhatsApp</a><p class="datos">Se abre WhatsApp con el mensaje ya escrito.</p></div>
+  <p class="datos correo">¿Prefieres el correo? <a href="mailto:hola@ruvilab.es?subject=Contacto%20desde%20ruvilab.es">hola@ruvilab.es</a></p>
+ </div>
 </div></section>
 </main>
 <footer class="pie"><div class="in"><a class="marca" href="/" style="color:#fff"><img src="/img/ruvi-monograma.png?v=dad139e9" alt="" width="28" height="28"><span>Ruvï</span></a>
 <nav aria-label="Pie"><a href="/academias/">Academias</a><a href="/dos-decimas/">Dos Décimas</a><a href="https://dosdecimas.ruvilab.es">Entrar en Dos Décimas</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav></div></footer>
-<script src="/portada.js?v=66715a63" defer></script>
+<script src="/portada.js?v=9ac64e81" defer></script>
 </body></html>

@@ -19,14 +19,12 @@ var mq=matchMedia("(max-width:720px)");function pliega(){[].forEach.call(documen
 pliega();mq.addEventListener("change",pliega);
 pa.addEventListener("touchstart",function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
 pa.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],d=t.clientX-x0,k=S.indexOf(s)+(d<0?1:-1);if(Math.abs(d)>45&&Math.abs(d)>1.5*Math.abs(t.clientY-y0)&&S[k]){s=S[k];pinta()}x0=null},{passive:true});
-/* Formulario: no guarda nada; escribe el mensaje y abre WhatsApp */
-var TEL="34669767570",fo=$("f");
-function elegidos(k){return[].map.call(fo.querySelectorAll("[name="+k+"]:checked"),function(c){return c.value})}
-/* Si ya ha tocado su negocio en los ejemplos, llega marcado */
-[].forEach.call(ns,function(b){b.addEventListener("click",function(){var r=fo.querySelector('[value="'+N[b.dataset.n][0]+'"]');if(r&&!fo.dataset.t){r.checked=true;$("e-g").hidden=true}})});
-fo.addEventListener("change",function(e){if(e.target.name==="negocio"){fo.dataset.t=1;$("e-g").hidden=true}});
-fo.addEventListener("submit",function(e){e.preventDefault();var g=elegidos("negocio")[0],q=elegidos("mejora"),k=elegidos("equipo")[0];
- if(!g){$("e-g").hidden=false;fo.querySelector("[name=negocio]").focus();return}
- var t="Hola, me gustaría recibir información sobre Ruvï.\n\nNegocio: "+g.toLowerCase()+(q.length?"\nQuiero mejorar: "+q.join(", ").toLowerCase():"")+(k?"\nEquipo: "+k.toLowerCase()+(k==="Solo yo"?"":" personas"):""),u="https://wa.me/"+TEL+"?text="+encodeURIComponent(t);
- if(mq.matches)location.href=u;else window.open(u,"_blank","noopener")});
+/* Formulario por pasos: tocar una respuesta pasa a la siguiente. No guarda nada; al final abre WhatsApp */
+var TEL="34669767570",fo=$("f"),ps=fo.querySelectorAll(".paso"),R=[],n0=0;
+function ve(i){n0=i;[].forEach.call(ps,function(p,k){p.hidden=k!==i});$("f-v").hidden=i===0;$("f-p").textContent=i<3?"Pregunta "+(i+1)+" de 3":"";
+ if(i===3){var l=$("f-r"),t="Hola, me gustaría recibir información sobre Ruvï.\n";l.textContent="";R.forEach(function(r,k){var d=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=ps[k].dataset.k;b.textContent=r;d.appendChild(a);d.appendChild(b);l.appendChild(d);
+  t+="\n"+ps[k].dataset.k+": "+(r==="Todo lo anterior"?"clientes, cobros, equipo y redes sociales":r.toLowerCase()+(k===2&&r!=="Solo yo"?" personas":""))});$("f-w").href="https://wa.me/"+TEL+"?text="+encodeURIComponent(t)}
+ ps[i].querySelector("h3").focus({preventScroll:true})}
+[].forEach.call(ps,function(p,i){[].forEach.call(p.querySelectorAll(".ops button"),function(b){b.addEventListener("click",function(){if(n0!==i)return;R[i]=b.textContent;[].forEach.call(p.querySelectorAll(".ops button"),function(o){o.setAttribute("aria-pressed",o===b)});n0=-1;setTimeout(function(){ve(i+1)},180)})})});
+$("f-v").addEventListener("click",function(){if(n0>0)ve(n0-1)});
 })();
