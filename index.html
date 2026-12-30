@@ -16,35 +16,36 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/portada.css?v=1109ebbb">
+<link rel="stylesheet" href="/portada.css?v=4dc5c3c4">
 </head><body>
 <a class="salta" href="#contenido">Ir al contenido</a>
 <header class="cab"><div class="in">
 <a class="marca" href="/" aria-label="Ruvï, inicio"><img src="/img/ruvi-monograma.png?v=dad139e9" alt="" width="32" height="32"><span>Ruvï</span></a>
-<nav aria-label="Menú"><a href="#servicios">Servicios</a><a href="#como">Cómo trabajamos</a><a href="#ejemplo">Ejemplo</a><a href="#preguntas">Preguntas</a><a class="btn btn-p" href="#contacto">Hablemos</a></nav>
+<nav id="menu" aria-label="Menú"><a href="#servicios">Servicios</a><a href="#como">Cómo trabajamos</a><a href="#ejemplo">Ejemplo</a><a href="#preguntas">Preguntas</a><a class="btn btn-p" href="#contacto">Hablemos</a></nav>
+<button class="abre" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i></button>
 </div></header>
 <main id="contenido">
 <section class="hero"><div class="in">
  <div class="hero-t">
   <h1>Ordena tu negocio. <span>Hazlo&nbsp;crecer.</span></h1>
-  <div class="hero-b"><p>Centralizamos tu gestión en un panel a medida e impulsamos tu crecimiento en redes sociales, con contenido pensado para captar nuevos clientes.</p>
-  <div class="btns"><a class="btn btn-p" href="#contacto">Cuéntanos tu negocio</a><a class="btn btn-s" href="#servicios">Ver servicios</a></div></div>
+  <div class="hero-b"><p>Centralizamos tu gestión en un panel a medida e impulsamos tu crecimiento en redes sociales<span class="esc">, con contenido pensado para captar nuevos clientes</span>.</p>
+  <div class="btns"><a class="btn btn-p" href="#contacto">Cuéntanos tu negocio</a><a class="btn btn-s esc" href="#servicios">Ver servicios</a></div></div>
  </div>
  <div class="demo" id="ejemplo">
   <div class="caso"><h2>¿Cuál es tu negocio? <span>Así podría ser tu panel.</span></h2></div>
   <div class="negs" role="group" aria-label="Elige tu tipo de negocio"><button type="button" data-n="peluqueria" aria-pressed="true">Peluquería</button><button type="button" data-n="taller" aria-pressed="false">Taller</button><button type="button" data-n="gimnasio" aria-pressed="false">Gimnasio</button><button type="button" data-n="academia" aria-pressed="false">Academia</button></div>
   <div class="barra"><p id="d-txt" aria-live="polite">Ves qué clientes han dejado de venir, quién tiene un pago pendiente y qué huecos ofrecer.</p>
   <div class="sect" role="group" aria-label="Elige una pantalla del panel"><button type="button" data-s="hoy" aria-pressed="true">Hoy</button><button type="button" data-s="alumnos" aria-pressed="false">Clientes</button><button type="button" data-s="numeros" aria-pressed="false">Cobros</button></div></div>
-  <div class="pantalla"><picture><source id="d-mov" media="(max-width:720px)" srcset="/img/panel-real/peluqueria-hoy-movil.webp?v=a733c72a" width="780" height="1560"><img id="d-img" src="/img/panel-real/peluqueria-hoy.webp?v=d0a76ee9" alt="Panel de Ruvï para una peluquería, pantalla Hoy, con datos de ejemplo" width="2200" height="1424" fetchpriority="high"></picture></div>
-  <p class="nota">Negocios, logos y datos inventados. Cada panel se diseña con la marca y la forma de trabajar de cada negocio. <a href="#contacto">¿No ves el tuyo? Cuéntanoslo.</a><a id="d-aca" href="/academias/" hidden>Ver el panel para academias</a></p>
+  <div class="pantalla"><picture><source id="d-mov" media="(max-width:720px)" srcset="/img/panel-real/peluqueria-hoy-movil.webp?v=6587450c" width="780" height="1010"><img id="d-img" src="/img/panel-real/peluqueria-hoy.webp?v=d0a76ee9" alt="Panel de Ruvï para una peluquería, pantalla Hoy, con datos de ejemplo" width="2200" height="1424" fetchpriority="high"></picture></div>
+  <p class="nota">Negocios, logos y datos inventados. <span class="esc">Cada panel se diseña con la marca y la forma de trabajar de cada negocio.</span> <a href="#contacto">¿No ves el tuyo? Cuéntanoslo.</a><a id="d-aca" href="/academias/" hidden>Ver el panel para academias</a></p>
  </div>
 </div></section>
 
 <section class="sec luz" id="servicios"><div class="in">
  <div class="cabeza"><h2>Un negocio ordenado crece mejor. <span>Nos ocupamos de las dos cosas.</span></h2></div>
  <div class="serv">
-  <div><h3>Gestión</h3><p>Un panel hecho para tu forma de trabajar, con la información necesaria para decidir a tiempo.</p><ul><li>Clientes, pagos, equipo y tareas en un único lugar</li><li>Avisos de lo que necesita atención, con su motivo</li><li>Mensajes preparados que tú apruebas</li><li>Desde el móvil o el ordenador</li></ul></div>
-  <div><h3>Redes sociales</h3><p>Una estrategia de contenido orientada a captar nuevos clientes, de la idea a la publicación.</p><ul><li>Plan de contenido para tu negocio</li><li>Guion, edición y diseño de cada pieza</li><li>Publicación después de tu visto bueno</li><li>Seguimiento de lo que funciona</li></ul></div>
+  <div><h3>Gestión</h3><p>Un panel hecho para tu forma de trabajar, con la información necesaria para decidir a tiempo.</p><details class="inc" open><summary>Qué incluye</summary><ul><li>Clientes, pagos, equipo y tareas en un único lugar</li><li>Avisos de lo que necesita atención, con su motivo</li><li>Mensajes preparados que tú apruebas</li><li>Desde el móvil o el ordenador</li></ul></details></div>
+  <div><h3>Redes sociales</h3><p>Una estrategia de contenido orientada a captar nuevos clientes, de la idea a la publicación.</p><details class="inc" open><summary>Qué incluye</summary><ul><li>Plan de contenido para tu negocio</li><li>Guion, edición y diseño de cada pieza</li><li>Publicación después de tu visto bueno</li><li>Seguimiento de lo que funciona</li></ul></details></div>
  </div>
 </div></section>
 
@@ -55,7 +56,7 @@
 
 <section class="sec ia"><div class="in">
  <p class="grande"><b>Un panel a medida, al alcance de cualquier negocio.</b> Nos apoyamos en la inteligencia artificial para diseñarlo y construirlo. Las decisiones las tomas tú.</p>
- <div class="tres"><div><h3>Prepara</h3><p>Reúne la información y deja listo el mensaje para cada caso.</p></div><div><h3>Explica</h3><p>Cada aviso indica su motivo, para que sepas por qué aparece.</p></div><div><h3>Tú decides</h3><p>Ningún mensaje ni publicación sale sin tu aprobación.</p></div></div>
+ <div class="tres esc"><div><h3>Prepara</h3><p>Reúne la información y deja listo el mensaje para cada caso.</p></div><div><h3>Explica</h3><p>Cada aviso indica su motivo, para que sepas por qué aparece.</p></div><div><h3>Tú decides</h3><p>Ningún mensaje ni publicación sale sin tu aprobación.</p></div></div>
 </div></section>
 
 <section class="sec luz" id="como"><div class="in">
@@ -73,11 +74,17 @@
 </div></section>
 
 <section class="sec fin" id="contacto"><div class="in">
- <div><h2>Cuéntanos cómo trabajas hoy.</h2><p>Te diremos qué ordenaríamos primero y si podemos ayudarte.</p></div>
- <div><div class="btns"><a class="btn btn-p" href="https://wa.me/34669767570?text=Hola%2C%20os%20escribo%20desde%20ruvilab.es.%20" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn-s" href="mailto:hola@ruvilab.es?subject=Contacto%20desde%20ruvilab.es&amp;body=Hola%3A%0A%0AMi%20negocio%3A%20%0AQu%C3%A9%20me%20gustar%C3%ADa%20ordenar%20o%20mejorar%3A%20%0ATel%C3%A9fono%3A%20%0A%0AGracias.">Enviar un correo</a></div><p class="datos"><a href="mailto:hola@ruvilab.es">hola@ruvilab.es</a>, <a href="tel:+34669767570" style="white-space:nowrap">669 767 570</a></p></div>
+ <div><h2>Cuéntanos tu negocio.</h2><p>Tres preguntas para conocer tu caso. Te diremos por dónde empezar y si podemos ayudarte.</p></div>
+ <form id="f" novalidate>
+  <fieldset><legend>¿A qué se dedica tu negocio?</legend><div class="ops tres3"><label><input type="radio" name="negocio" value="Peluquería"><span>Peluquería</span></label><label><input type="radio" name="negocio" value="Taller"><span>Taller</span></label><label><input type="radio" name="negocio" value="Gimnasio"><span>Gimnasio</span></label><label><input type="radio" name="negocio" value="Academia"><span>Academia</span></label><label><input type="radio" name="negocio" value="Comercio"><span>Comercio</span></label><label><input type="radio" name="negocio" value="Otro sector"><span>Otro sector</span></label></div><p class="err" id="e-g" role="alert" hidden>Selecciona el sector de tu negocio.</p></fieldset>
+  <fieldset><legend>¿Qué te gustaría mejorar? <small>Una o varias</small></legend><div class="ops"><label><input type="checkbox" name="mejora" value="Gestión de clientes"><span>Gestión de clientes</span></label><label><input type="checkbox" name="mejora" value="Cobros y pagos"><span>Cobros y pagos</span></label><label><input type="checkbox" name="mejora" value="Equipo y tareas"><span>Equipo y tareas</span></label><label><input type="checkbox" name="mejora" value="Redes sociales"><span>Redes sociales</span></label></div></fieldset>
+  <fieldset><legend>¿Cuántas personas forman el equipo?</legend><div class="ops tres3"><label><input type="radio" name="equipo" value="Solo yo"><span>Solo yo</span></label><label><input type="radio" name="equipo" value="De 2 a 5"><span>De 2 a 5</span></label><label><input type="radio" name="equipo" value="Más de 5"><span>Más de 5</span></label></div></fieldset>
+  <button class="btn btn-p" type="submit">Enviar por WhatsApp</button>
+  <p class="datos">Se abre WhatsApp con el mensaje ya escrito. ¿Prefieres el correo? <a href="mailto:hola@ruvilab.es?subject=Contacto%20desde%20ruvilab.es">hola@ruvilab.es</a></p>
+ </form>
 </div></section>
 </main>
 <footer class="pie"><div class="in"><a class="marca" href="/" style="color:#fff"><img src="/img/ruvi-monograma.png?v=dad139e9" alt="" width="28" height="28"><span>Ruvï</span></a>
 <nav aria-label="Pie"><a href="/academias/">Academias</a><a href="/dos-decimas/">Dos Décimas</a><a href="https://dosdecimas.ruvilab.es">Entrar en Dos Décimas</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav></div></footer>
-<script src="/portada.js?v=acca0f6d" defer></script>
+<script src="/portada.js?v=66715a63" defer></script>
 </body></html>
